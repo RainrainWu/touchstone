@@ -1,0 +1,27 @@
+# Run this repository's own action on a pull request, on demand: add the label `self-test` to it. Needs the secret
+# ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN.
+name: self-test
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    if: github.event.label.name == 'self-test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - id: review
+        uses: ./
+        with:
+          rules: core infrastructure
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      - env:
+          CONCLUSION: ${{ steps.review.outputs.conclusion }}
+        run: test "$CONCLUSION" = success

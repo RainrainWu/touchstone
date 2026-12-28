@@ -1,0 +1,96 @@
+name: touchstone review
+description: Review a pull request with Claude against the criteria you choose, and comment on the lines at fault.
+author: RainrainWu
+branding:
+  icon: check-square
+  color: gray-dark
+
+inputs:
+  rules:
+    description: Bundles (core, service, infrastructure) or single rules (security/leaked-secret), split by spaces or lines
+    required: false
+    default: core
+  exclude:
+    description: Bundles or rules to leave out of `rules`, split the same way
+    required: false
+    default: ""
+  extra-prompt:
+    description: Instructions of your own, such as an exception to a rule by its name
+    required: false
+    default: ""
+
+  # --- Claude credentials: one of an API key, an OAuth token or keyless workload identity federation (the
+  # anthropic-federation-* inputs; the job then needs `id-token: write`)
+  anthropic-api-key:
+    description: Anthropic API key
+    required: false
+  claude-code-oauth-token:
+    description: Claude Code OAuth token, instead of an API key
+    required: false
+  anthropic-federation-rule-id:
+    description: The federation rule (fdrl_...) that trades the job's OIDC token for a short-lived credential
+    required: false
+  anthropic-organization-id:
+    description: With anthropic-federation-rule-id, the Anthropic organization's ID
+    required: false
+  anthropic-service-account-id:
+    description: With anthropic-federation-rule-id, the service account (svac_...) to act as
+    required: false
+  anthropic-workspace-id:
+    description: With anthropic-federation-rule-id, the workspace, when the rule covers more than one
+    required: false
+
+  # --- the run
+  claude-model:
+    description: "The Claude model that reviews. Empty: Claude Code's default"
+    required: false
+    default: ""
+  max-turns:
+    description: The most turns one review takes
+    required: false
+    default: "60"
+  github-token:
+    description: The token that reads the pull request and comments on it; it needs `pull-requests` write access
+    required: false
+    default: ${{ github.token }}
+  pull-request:
+    description: The pull request's number
+    required: false
+    default: ${{ github.event.pull_request.number }}
+
+outputs:
+  conclusion:
+    description: How the review ended (success or failure), whatever it found. Empty when it was skipped, as for a fork
+    value: ${{ steps.review.outputs.conclusion }}
+  execution-file:
+    description: Path to the log of the review
+    value: ${{ steps.review.outputs.execution_file }}
+
+runs:
+  using: composite
+  steps:
+    - id: criteria
+      name: Choose the criteria
+      shell: bash
+      # Inputs arrive as variables, never inside the script, so none can add shell code.
+      env:
+        TOUCHSTONE_RULES: ${{ inputs.rules }}
+        TOUCHSTONE_EXCLUDE: ${{ inputs.exclude }}
+        TOUCHSTONE_EXTRA_PROMPT: ${{ inputs.extra-prompt }}
+        TOUCHSTONE_CLAUDE_MODEL: ${{ inputs.claude-model }}
+        TOUCHSTONE_MAX_TURNS: ${{ inputs.max-turns }}
+        TOUCHSTONE_PULL_REQUEST: ${{ inputs.pull-request }}
+      run: python3 -I "$GITHUB_ACTION_PATH/touchstone" action
+    - id: review
+      name: Review the pull request
+      uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23  # v1.0.298
+      with:
+        prompt: ${{ steps.criteria.outputs.prompt }}
+        claude_args: ${{ steps.criteria.outputs.claude-args }}
+        github_token: ${{ inputs.github-token }}
+        anthropic_api_key: ${{ inputs.anthropic-api-key }}
+        claude_code_oauth_token: ${{ inputs.claude-code-oauth-token }}
+        anthropic_federation_rule_id: ${{ inputs.anthropic-federation-rule-id }}
+        anthropic_organization_id: ${{ inputs.anthropic-organization-id }}
+        anthropic_service_account_id: ${{ inputs.anthropic-service-account-id }}
+        anthropic_workspace_id: ${{ inputs.anthropic-workspace-id }}
