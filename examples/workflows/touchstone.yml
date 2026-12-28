@@ -1,0 +1,22 @@
+# Review each pull request once, when it opens or leaves draft. Add `synchronize` to `types` to review every push too.
+# Pull requests from forks and Dependabot are skipped: they get no secrets.
+name: touchstone
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    if: ${{ !github.event.pull_request.draft && github.actor != 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: RainrainWu/touchstone@v1
+        with:
+          rules: core service
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}

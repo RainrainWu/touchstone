@@ -1,0 +1,35 @@
+name: tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: "0.13.7"
+          enable-cache: false
+      - run: uv sync --locked
+      - run: uv run --frozen pytest
+      - run: uv run --frozen ruff check --output-format github
+      - run: uv run --frozen ruff format --check --diff
+      - run: uv run --frozen ty check --output-format github
+      - name: Export from the built package, as an importing repository does
+        run: |
+          uv build --wheel --out-dir "$RUNNER_TEMP/dist"
+          uvx --from "$RUNNER_TEMP"/dist/*.whl touchstone export core --output "$RUNNER_TEMP/criteria.md"
+          python3 -I touchstone export core --output "$RUNNER_TEMP/criteria.md" --check
