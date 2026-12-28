@@ -108,8 +108,9 @@ The change departs from the language's best practices.
 
 ### practice/rigid-structure
 The structure leaves no room for the development that follows.
-- **Look at:** extensions reasonably foreseeable from the domain; how siblings allow extension;
-  modules, classes and functions that do more than one thing or mix levels of abstraction.
+- **Look at:** extensions reasonably foreseeable from the domain, even with no ticket or TODO naming
+  them; how siblings allow extension; modules, classes and functions that do more than one thing or
+  mix levels of abstraction.
 - **Severity:** should-fix, only when you can name a concrete extension and what leaving no room
   costs later, such as a public interface change or a data migration; otherwise do not report it.
 - **Except:** none.
@@ -128,8 +129,9 @@ A name misleads, or a trick works only by accident.
 ### practice/loose-type
 A value or object is not defined with the most fitting and strict type available.
 - **Look at:** free-form strings, numbers and dictionaries standing for a closed set, a unit, an
-  identifier or a record; boolean flags and loose option dictionaries; a constraint checked at each
-  call site instead of in the model; a variant without its own type and required fields.
+  identifier or a record; boolean flags, callables passed around and loose option dictionaries; a
+  constraint checked at each call site instead of in the model; a variant without its own type and
+  required fields.
 - **Severity:** must-fix when the loose type lets an invalid value reach storage or another service;
   should-fix otherwise.
 - **Except:** none.
@@ -163,7 +165,7 @@ A test resource is built again instead of reused.
 - **Skip:** two literal values written inline in one short test.
 
 ### verification/redundant-test
-A test catches nothing another test does not.
+A test has little return, such as a true-negative path, because it catches nothing another does not.
 - **Look at:** what each new test can catch that no other does.
 - **Severity:** should-fix: remove it.
 - **Except:** a negative path that guards a past bug.
