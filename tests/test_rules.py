@@ -9,7 +9,7 @@ from touchstone.catalog import ROOT, load_bundles
 
 BUNDLES = load_bundles()
 RULES = [rule for bundle in BUNDLES for rule in bundle.rules]
-FIELDS = ["Look at", "Severity", "Except", "Report", "Skip"]
+FIELDS = ["Look at", "Severity", "Except"]
 
 
 def test_rule_names_are_unique():

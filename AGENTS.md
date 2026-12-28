@@ -1,7 +1,7 @@
 # AGENTS.md
 
 touchstone holds review criteria, a command that exports them and a GitHub Action that reviews with
-them. It is public: use generic examples only, never a company's code, names or systems.
+them. It is public: never write a company's code, names or systems here.
 
 | Part | Where |
 |---|---|
@@ -15,9 +15,8 @@ them. It is public: use generic examples only, never a company's code, names or 
 
 ## Rules
 
-- A rule is `### category/name`, a sentence, then `Look at`, `Severity`, `Except`, `Report` and
-  `Skip`, in that order. `Report` and `Skip` are one real case each, close enough to show the line
-  between them.
+- A rule is `### category/name`, a sentence, then `Look at`, `Severity` and `Except`, in that order.
+  It holds no examples.
 - A rule lives in one bundle, and a name stays: other repositories refer to it. Renaming or removing
   one is a major release.
 - What applies to every rule goes in `guide.md`; what applies only when the action runs goes in

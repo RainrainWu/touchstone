@@ -14,8 +14,6 @@ the same for a change.
 > - **Severity:** must-fix when a failure is swallowed or misreported; should-fix when only the
 >   message lacks context.
 > - **Except:** errors the repository deliberately converts at one boundary.
-> - **Report:** `except Exception: return []` makes an outage look like "no results".
-> - **Skip:** the API layer maps every domain error to a status code in one place.
 
 An AI model applies the rules by judgment. They are not a linter, and two runs can differ.
 

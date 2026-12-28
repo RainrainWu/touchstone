@@ -11,8 +11,6 @@ A module source or an action is not pinned to a reference that exists.
 - **Severity:** must-fix when the reference does not exist, or a third party can move it;
   should-fix otherwise.
 - **Except:** a source in the same repository.
-- **Report:** a third-party action used at `@main`.
-- **Skip:** `uses: ./.github/actions/setup`.
 
 ### infrastructure/unknown-input
 An input is not one the source accepts at the pinned reference.
@@ -21,8 +19,6 @@ An input is not one the source accepts at the pinned reference.
 - **Severity:** must-fix when it fails or is silently ignored; should-fix when it only repeats the
   default.
 - **Except:** none.
-- **Report:** passes an input that a later major version added; this one ignores it.
-- **Skip:** a required input left out, but set by the wrapper that calls the module.
 
 ### infrastructure/environment-drift
 A change to one environment does not come with the same change to its counterparts.
@@ -30,8 +26,6 @@ A change to one environment does not come with the same change to its counterpar
 - **Severity:** must-fix when production would run something no other environment has tried;
   should-fix otherwise.
 - **Except:** the change says why the environments differ, or rolls out in stages.
-- **Report:** a new queue's permissions are added in staging only, and the code ships to both.
-- **Skip:** a smaller instance size in staging.
 
 ### infrastructure/miswired-deployment
 A deployment flow is wired incorrectly, or is counterintuitive and easy to get wrong.
@@ -39,5 +33,3 @@ A deployment flow is wired incorrectly, or is counterintuitive and easy to get w
   which environment and version each step acts on.
 - **Severity:** must-fix when it would deploy wrongly; should-fix when it is only easy to get wrong.
 - **Except:** none.
-- **Report:** the deploy job does not wait for the tests, so a failing build ships.
-- **Skip:** two independent jobs that run in parallel.
