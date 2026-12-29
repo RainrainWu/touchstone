@@ -56,6 +56,12 @@ def test_refuses_an_unknown_name_and_an_empty_choice(arguments, capsys):
     assert capsys.readouterr().out == ""
 
 
+@pytest.mark.parametrize("field", ["--bundles", "--rules", "--exclude"])
+@pytest.mark.parametrize("category", CATEGORIES)
+def test_refuses_a_whole_category(field, category):
+    assert main(["export", field, category]) == 2
+
+
 def test_check_passes_on_an_exported_file_and_fails_on_an_edited_or_missing_one(tmp_path):
     file = tmp_path / "criteria.md"
     command = ["export", "--bundles", "core", "--output", str(file)]

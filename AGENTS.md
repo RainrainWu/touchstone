@@ -25,7 +25,8 @@ them. It is public: never write a company's code, names or systems here.
 - A category says what kind of violation a rule is; a bundle says what kind of repository needs it.
   A bundle picks rules from any category, and bundles may overlap. Every rule is in at least one.
 - A selection has the same three fields everywhere, `bundles`, `rules` and `exclude`: in the action,
-  on the command line and in `catalog.Selection`.
+  on the command line and in `catalog.Selection`. It names bundles and IDs, never a category, so no
+  bundle takes a category's name.
 - An export holds violations only. How to judge with them belongs to the reader who imports them;
   for the action, that is `review.md`.
 - The package has no dependencies, because the action runs it with the runner's `python3`.

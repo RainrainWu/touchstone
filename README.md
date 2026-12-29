@@ -36,7 +36,7 @@ Everywhere below, the same three fields choose the rules:
 | `rules` | Single rules to add, by ID |
 | `exclude` | Rules to leave out, by ID |
 
-With neither `bundles` nor `rules`, you get `core`.
+A category cannot be chosen as a whole. With neither `bundles` nor `rules`, you get `core`.
 
 ## Review pull requests
 
