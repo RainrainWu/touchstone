@@ -38,8 +38,8 @@ def test_rule_fills_every_column_but_the_exceptions(rule):
 
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
-def test_severity_uses_the_two_levels_only(rule):
-    assert re.match(r"(Must|Should)-fix", rule.row.split(" | ")[3])
+def test_severity_uses_the_three_levels_only(rule):
+    assert re.match(r"(Must-fix|Should-fix|Must-check)\b", rule.row.split(" | ")[3])
 
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)

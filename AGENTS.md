@@ -20,6 +20,8 @@ them. It is public: never write a company's code, names or systems here.
 - The description states what makes the violation, in terms a reviewer can check against the code:
   never a feeling, such as useful or easy to get wrong. Where to look only helps to find it. When to
   report belongs in the description, and severity says only how bad a violation is.
+- Severity is Must-fix, Should-fix or Must-check, which asks the author to confirm what the change
+  alone cannot show.
 - A rule stands alone, because a selection can take it without the others: it never refers to
   another rule or relies on what its category shares. A change can break several rules at once.
 - An ID is the category's two letters and the number after its highest, as in `FU-004`. The letters
