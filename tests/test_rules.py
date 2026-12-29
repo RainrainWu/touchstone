@@ -4,13 +4,23 @@ import re
 
 import pytest
 
-from touchstone.catalog import HEADER, ROOT, load_bundles, load_rules, parse_rules
+from touchstone.catalog import CATEGORIES, HEADER, ROOT, load_bundles, load_rules, parse_rules
 
-RULES = [rule for bundle in load_bundles() for rule in bundle.rules]
+RULES = list(load_rules().values())
 
 
-def test_every_rule_is_in_one_bundle():
-    assert sorted(rule.id for rule in RULES) == sorted(load_rules())
+def test_every_category_is_read():
+    assert {path.stem for path in (ROOT / "rules").iterdir()} == set(CATEGORIES)
+
+
+def test_bundles_hold_every_rule_and_only_rules_that_exist():
+    assert {rule for bundle in load_bundles().values() for rule in bundle.rules} == {rule.id for rule in RULES}
+
+
+@pytest.mark.parametrize("name", load_bundles())
+def test_a_bundle_lists_each_rule_once_in_the_order_of_an_export(name):
+    rules = load_bundles()[name].rules
+    assert list(rules) == [rule.id for rule in RULES if rule.id in rules]
 
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)

@@ -5,15 +5,16 @@ from pathlib import Path
 
 import pytest
 
-from touchstone.catalog import HEADER, load_bundles
+from touchstone.catalog import HEADER, load_bundles, load_rules
 
 ROOT = Path(__file__).parent.parent
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 
-@pytest.mark.parametrize("bundle", load_bundles(), ids=lambda bundle: bundle.name)
-def test_readme_lists_every_bundle_with_its_number_of_rules(bundle):
-    assert f"| `{bundle.name}` | {len(bundle.rules)} |" in README
+@pytest.mark.parametrize("name", load_bundles())
+def test_readme_lists_every_bundle_with_its_purpose(name):
+    bundle = load_bundles()[name]
+    assert f"| `{name}` | {len(bundle.rules)} | {bundle.purpose} |" in README
 
 
 def test_readme_shows_the_example_workflow():
@@ -24,4 +25,4 @@ def test_readme_shows_the_example_workflow():
 def test_readme_quotes_a_rule_as_it_is():
     row = re.search(rf"^{re.escape(HEADER)}\n(.*)$", README, flags=re.MULTILINE)
     assert row
-    assert row[1] in {rule.row for bundle in load_bundles() for rule in bundle.rules}
+    assert row[1] in {rule.row for rule in load_rules().values()}

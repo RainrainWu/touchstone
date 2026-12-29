@@ -12,17 +12,29 @@ the same for a change.
 
 An AI model applies the rules by judgment. They are not a linter, and two runs can differ.
 
-## Bundles
+## Choose the rules
 
-| Bundle | Rules | Covers | For |
-|---|---|---|---|
-| `core` | 18 | Consistency, leaked secrets, function, practice, tests, wrong calls | Every repository |
-| `service` | 6 | Authorization, input validation, external clients, logs, metrics | Backend services, APIs, workers |
-| `infrastructure` | 4 | Pinned sources, valid inputs, environments in step, deployment flow and data migrations | Terraform, workflow definitions, migrations |
+A **category** says what kind of violation a rule is. The rules live in
+[`touchstone/rules/`](touchstone/rules), a table per category.
 
-The rules live in [`touchstone/rules/`](touchstone/rules), a table per category. Each rule is in one
-bundle, so bundles add up without overlap. Everywhere below, name a whole bundle or a single rule
-by its ID, such as `SE-001`.
+A **bundle** says what kind of repository needs a rule. It picks rules from any category, and
+bundles may overlap. [`touchstone/bundles.json`](touchstone/bundles.json) maps each bundle to its
+rules.
+
+| Bundle | Rules | For |
+|---|---|---|
+| `core` | 18 | Every repository: consistency, leaked secrets, function, practice, tests and wrong calls |
+| `service` | 9 | Services that answer requests: authorization, input, public interfaces, queries, logs and metrics |
+| `event-driven` | 9 | Producers and consumers of events: retries and order, message formats, failures, logs and metrics |
+| `infrastructure` | 6 | Infrastructure code, deployment and workflow definitions, and data migrations |
+
+Everywhere below, the same two fields choose the rules. Each takes any mix of bundles and rule IDs,
+such as `core event-driven SE-002`, but never a whole category:
+
+| Field | Holds |
+|---|---|
+| `include` | What to review with; `core` when you leave it out. A rule in several bundles counts once |
+| `exclude` | What to leave out, even when `include` names it |
 
 ## Review pull requests
 
@@ -48,7 +60,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: RainrainWu/touchstone@v1
         with:
-          rules: core service
+          include: core service
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
@@ -57,7 +69,7 @@ never approves, blocks or changes code.
 
 | To | Set |
 |---|---|
-| choose the criteria | `rules` (default `core`) and `exclude`: bundles or rules, split by spaces or lines |
+| choose the rules | `include` and `exclude`, each split by spaces or lines |
 | state an exception | `extra-prompt`, by ID: `Treat VE-001 as should-fix.` |
 | tune the run | `claude-model`, `max-turns` |
 | sign in another way | `claude-code-oauth-token`, or the keyless `anthropic-federation-*` inputs |
@@ -74,8 +86,8 @@ Export the rules you need as one Markdown document, with [uv](https://docs.astra
 ```bash
 alias touchstone='uvx --from git+https://github.com/RainrainWu/touchstone@v1 touchstone'
 touchstone list
-touchstone export core UT-004 --output docs/review-criteria.md
-touchstone export core --exclude PC-005 --output docs/review-criteria.md
+touchstone export --include core event-driven --output docs/review-criteria.md
+touchstone export --include core UT-004 --exclude PC-005 --output docs/review-criteria.md
 ```
 
 Keep the copy as it is. In CI, run the same command with `--check` at a pinned release (`@v1.0.0`):
