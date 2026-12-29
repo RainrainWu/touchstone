@@ -1,20 +1,23 @@
 # touchstone
 
-Review criteria for AI and human code reviewers: what to look for, where, how severe, and when it is
-fine. Import the rules you need, or let the built-in GitHub Action review with them.
+Review criteria for AI and human code reviewers: what to look for, where, what it leads to, how to
+handle it, and when it is fine. Import the rules you need, or let the built-in GitHub Action review with them.
 
 A touchstone is the dark stone that shows how pure gold is by the streak it leaves. These rules do
 the same for a change.
 
-| ID | Description | Where to look | Severity | Exceptions |
-|---|---|---|---|---|
-| FU-005 | The change's own errors are not raised correctly, or carry no information | Raise sites and error paths: failures classified (transient or permanent, the caller's or ours) and handled where someone can act on them, the original cause kept, and no catch so broad that it hides real errors | Must-fix when a failure is swallowed or misreported; should-fix when only the message lacks context | Errors the repository deliberately converts at one boundary |
+| ID | Description | Where to look | Consequence | Handling | Exceptions |
+|---|---|---|---|---|---|
+| FU-005 | The change's own errors are not raised correctly, or carry no information | Raise sites and error paths: failures classified (transient or permanent, the caller's or ours) and handled where someone can act on them, the original cause kept, and no catch so broad that it hides real errors | Nobody notices the failure, or nobody can find its cause | Must-fix when a failure is swallowed or misreported; should-fix when only the message lacks context | Errors the repository deliberately converts at one boundary |
 
-| Severity | Meaning |
+| Handling | Meaning |
 |---|---|
-| Must-fix | Merging it causes harm you can name |
-| Should-fix | Nothing breaks now, but the next change pays for it |
+| Must-fix | Fix it before merging |
+| Should-fix | Fix it, now or in a follow-up |
 | Must-check | The change alone cannot tell, so its author confirms before merging. Not a defect, and it never blocks |
+
+How much a violation matters in your project, how far it reaches and when to send a change back are
+yours to decide: touchstone says only what the violation is, what it leads to and how to handle it.
 
 An AI model applies the rules by judgment. They are not a linter, and two runs can differ.
 
@@ -73,7 +76,7 @@ jobs:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
-It comments on each line at fault, with the severity and the rule, then sums up in one comment. It
+It comments on each line at fault, with its handling and the rule, then sums up in one comment. It
 never approves, blocks or changes code.
 
 | To | Set |
