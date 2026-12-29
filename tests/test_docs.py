@@ -13,7 +13,7 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 @pytest.mark.parametrize("bundle", load_bundles(), ids=lambda bundle: bundle.name)
 def test_readme_lists_every_bundle_with_its_number_of_rules(bundle):
-    assert f"[`{bundle.name}`](touchstone/bundles/{bundle.name}.md) | {len(bundle.rules)} |" in README
+    assert f"| `{bundle.name}` | {len(bundle.rules)} |" in README
 
 
 def test_readme_shows_the_example_workflow():

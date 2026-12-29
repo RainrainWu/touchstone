@@ -5,14 +5,14 @@ import sys
 
 import pytest
 
-from touchstone.catalog import ROOT
+from touchstone.catalog import ROOT, load_bundles
 from touchstone.cli import main
 
 
 def test_exports_a_bundle_and_a_single_rule_in_one_document(capsys):
     assert main(["export", "infrastructure", "security/leaked-secret"]) == 0
     document = capsys.readouterr().out
-    assert document.index("### security/leaked-secret") < document.index("### infrastructure/unpinned-source")
+    assert document.index("### security/leaked-secret") < document.index("### utility/unpinned-source")
     assert "**Must-fix:**" in document
     assert "### function/regression" not in document
 
@@ -24,10 +24,10 @@ def test_exports_a_category_of_two_bundles_under_one_heading(capsys):
 
 
 def test_excludes_a_rule(capsys):
-    main(["export", "core", "--exclude", "practice/type-annotation"])
+    main(["export", "core", "--exclude", "practice/bad-annotation"])
     document = capsys.readouterr().out
     assert "### practice/loose-type" in document
-    assert "### practice/type-annotation" not in document
+    assert "### practice/bad-annotation" not in document
 
 
 @pytest.mark.parametrize(
@@ -52,7 +52,7 @@ def test_check_passes_on_an_exported_file_and_fails_on_an_edited_or_missing_one(
 def test_lists_every_bundle(capsys):
     main(["list"])
     listed = capsys.readouterr().out
-    assert all(f"\n{path.stem}: " in f"\n{listed}" for path in (ROOT / "bundles").glob("*.md"))
+    assert all(f"\n{bundle.name}: " in f"\n{listed}" for bundle in load_bundles())
 
 
 def test_runs_from_a_checkout_in_isolated_mode(tmp_path):

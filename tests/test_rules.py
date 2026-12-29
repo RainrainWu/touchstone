@@ -1,20 +1,18 @@
-"""The bundles keep the form every reader and the exporter rely on."""
+"""The rules and bundles keep the form every reader and the exporter rely on."""
 
 import re
-from itertools import groupby
 
 import pytest
 
-from touchstone.catalog import ROOT, load_bundles
+from touchstone.catalog import ROOT, load_bundles, load_rules, parse_rules
 
 BUNDLES = load_bundles()
 RULES = [rule for bundle in BUNDLES for rule in bundle.rules]
 FIELDS = ["Look at", "Severity", "Except"]
 
 
-def test_rule_names_are_unique():
-    names = [rule.name for rule in RULES]
-    assert len(names) == len(set(names))
+def test_every_rule_is_in_one_bundle():
+    assert sorted(rule.name for rule in RULES) == sorted(load_rules())
 
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.name)
@@ -30,12 +28,13 @@ def test_severity_uses_the_two_levels_only(rule):
     assert re.search(r"must-fix|should-fix", severity)
 
 
-@pytest.mark.parametrize("bundle", BUNDLES, ids=lambda bundle: bundle.name)
-def test_rules_sit_under_their_category(bundle):
-    text = (ROOT / "bundles" / f"{bundle.name}.md").read_text(encoding="utf-8")
-    headings = re.findall(r"^## (.+)$", text, flags=re.MULTILINE)
-    assert headings == [category.capitalize() for category, _ in groupby(bundle.rules, key=lambda rule: rule.category)]
-    assert bundle.purpose
+@pytest.mark.parametrize("path", sorted((ROOT / "rules").iterdir()), ids=lambda path: path.stem)
+def test_a_file_holds_the_rules_of_its_category(path):
+    text = path.read_text(encoding="utf-8")
+    names = [rule.name for rule in parse_rules(text)]
+    assert text.startswith(f"# {path.stem.capitalize()}\n\n## ")
+    assert {name.partition("/")[0] for name in names} == {path.stem}
+    assert len(names) == len(set(names))
 
 
 def test_markdown_lines_fit_100_characters():
