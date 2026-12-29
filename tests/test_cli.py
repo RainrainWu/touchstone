@@ -13,7 +13,6 @@ def test_exports_a_bundle_and_a_single_rule_in_one_document(capsys):
     assert main(["export", "infrastructure", "security/leaked-secret"]) == 0
     document = capsys.readouterr().out
     assert document.index("### security/leaked-secret") < document.index("### utility/unpinned-source")
-    assert "**Must-fix:**" in document
     assert "### function/regression" not in document
 
 

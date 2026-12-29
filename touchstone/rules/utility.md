@@ -38,9 +38,8 @@ A change to one environment does not come with the same change to its counterpar
 
 ## utility/miswired-deployment
 A deployment flow is wired incorrectly, or is counterintuitive and easy to get wrong.
-- **Look at:** deployment and workflow definitions: triggers, conditions, order, permissions, and
-  which environment and version each step acts on; data migrations: reversible or safely
-  forward-only, ordered with the code that needs them, tested on realistic data, and safe to run
-  twice.
+- **Look at:** deployment and workflow definitions, and their counterparts in other environments;
+  data migrations: reversible or safely forward-only, ordered with the code that needs them, tested
+  on realistic data, and safe to run twice.
 - **Severity:** must-fix when it would deploy wrongly; should-fix when it is only easy to get wrong.
 - **Except:** none.

@@ -86,7 +86,8 @@ touchstone export core --exclude practice/bad-annotation --output docs/review-cr
 Keep the copy as it is. In CI, run the same command with `--check` at a pinned release (`@v1.0.0`):
 it fails when someone edits the copy, or raises the release without exporting again.
 
-Then point your reviewer at the file:
+An export holds the violations only, so say how to judge with them in your reviewer's own
+instructions, and point it at the file:
 
 - **A Claude Code skill or agent:** link it as a reference to read when reviewing.
 - **Claude Code Review:** export it to the repository root, and include it in `REVIEW.md` with a
