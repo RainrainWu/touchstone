@@ -4,7 +4,7 @@ Review pull request #{number}, whose code is checked out here, against the crite
 2. Go through the criteria. Read the code around each change, its callers and its neighbors, and
    keep only the findings that code confirms.
 3. Post each finding on its line with `mcp__github_inline_comment__create_inline_comment` and
-   `confirmed: true`. Start with its severity and the rule's ID, such as **Must-fix** `F4`,
+   `confirmed: true`. Start with its severity and the rule's ID, such as **Must-fix** `FU-004`,
    then say what goes wrong, for which input, and the smallest fix. One comment per problem.
 4. End with one comment on the pull request, as below: how many must-fix and should-fix findings,
    any finding whose line is not in the diff, and each exception you applied. With no finding, say

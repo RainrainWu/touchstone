@@ -11,10 +11,10 @@ from touchstone.cli import main
 
 
 def test_exports_a_bundle_and_a_single_rule_in_one_document(capsys):
-    assert main(["export", "infrastructure", "S1"]) == 0
+    assert main(["export", "infrastructure", "SE-001"]) == 0
     document = capsys.readouterr().out
-    assert document.index("\n| S1 | ") < document.index("\n| U4 | ")
-    assert "| F4 |" not in document
+    assert document.index("\n| SE-001 | ") < document.index("\n| UT-004 | ")
+    assert "| FU-004 |" not in document
 
 
 def test_exports_a_category_of_two_bundles_in_one_table_by_id(capsys):
@@ -22,17 +22,17 @@ def test_exports_a_category_of_two_bundles_in_one_table_by_id(capsys):
     document = capsys.readouterr().out
     interface = document.partition("\n## Interface\n\n")[2].partition("\n\n")[0]
     assert document.count("\n## Interface\n") == 1
-    assert re.findall(r"^\| (I\d) ", interface, re.MULTILINE) == ["I1", "I2", "I3", "I4"]
+    assert re.findall(r"^\| (IN-\d{3}) ", interface, re.MULTILINE) == ["IN-001", "IN-002", "IN-003", "IN-004"]
 
 
 def test_excludes_a_rule(capsys):
-    main(["export", "core", "--exclude", "P5"])
+    main(["export", "core", "--exclude", "PC-005"])
     document = capsys.readouterr().out
-    assert "| P4 |" in document
-    assert "| P5 |" not in document
+    assert "| PC-004 |" in document
+    assert "| PC-005 |" not in document
 
 
-@pytest.mark.parametrize("arguments", [["cores"], ["core", "--exclude", "P99"], ["core", "--exclude", "core"]])
+@pytest.mark.parametrize("arguments", [["cores"], ["core", "--exclude", "PC-099"], ["core", "--exclude", "core"]])
 def test_refuses_an_unknown_name_and_an_empty_choice(arguments, capsys):
     assert main(["export", *arguments]) == 2
     assert capsys.readouterr().out == ""

@@ -33,7 +33,7 @@ class Bundle:
 def parse_rules(text: str) -> tuple[Rule, ...]:
     """Read a category's file: a heading, then a table with a rule per row."""
     category = text.partition("\n")[0].removeprefix("# ")
-    rows = re.finditer(r"^\| ([A-Z]\d+) \| (.+?) \|.*\|$", text, flags=re.MULTILINE)
+    rows = re.finditer(r"^\| ([A-Z]{2}-\d{3}) \| (.+?) \|.*\|$", text, flags=re.MULTILINE)
     return tuple(Rule(row[1], category, row[2], row[0]) for row in rows)
 
 
@@ -79,6 +79,6 @@ def render(rules: Iterable[Rule]) -> str:
         categories.setdefault(rule.category, []).append(rule)
     sections = [f"<!-- Exported from {SOURCE}; change the rules there. -->", "# Review criteria"]
     for category, members in categories.items():
-        rows = [rule.row for rule in sorted(members, key=lambda rule: int(rule.id[1:]))]
+        rows = [rule.row for rule in sorted(members, key=lambda rule: rule.id)]
         sections += [f"## {category}", "\n".join([HEADER, *rows])]
     return "\n\n".join(sections) + "\n"

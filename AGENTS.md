@@ -16,9 +16,12 @@ them. It is public: never write a company's code, names or systems here.
 ## Rules
 
 - A category is a table, and a rule is a row: ID, description, where to look, severity and
-  exceptions, left empty when there are none. The description states the violation. It holds no examples.
-- An ID is the category's first letter and the next free number. It stays: other repositories refer
-  to it, so never renumber or reuse one. Removing a rule is a major release.
+  exceptions, left empty when there are none. The description states the violation. It holds no
+  examples.
+- An ID is the category's two letters and the next free number, as in `FU-004`. The letters are the
+  first two of the category; practice takes `PC`, because `PR-004` reads as a pull request. An ID
+  stays: other repositories refer to it, so never renumber or reuse one. Removing a rule is a major
+  release.
 - A rule lives in one bundle.
 - An export holds violations only. How to judge with them belongs to the reader who imports them;
   for the action, that is `review.md`.

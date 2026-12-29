@@ -30,10 +30,14 @@ def test_severity_uses_the_two_levels_only(rule):
 def test_a_file_is_one_table_of_its_category_with_ids_in_order(path):
     text = path.read_text(encoding="utf-8")
     rules = parse_rules(text)
-    numbers = [int(rule.id[1:]) for rule in rules]
+    ids = [rule.id for rule in rules]
     assert text == "\n".join([f"# {path.stem.capitalize()}\n\n{HEADER}", *(rule.row for rule in rules)]) + "\n"
-    assert {rule.id[0] for rule in rules} == {path.stem[0].upper()}
-    assert numbers == sorted(set(numbers))
+    assert len({identifier[:3] for identifier in ids}) == 1
+    assert ids == sorted(set(ids))
+
+
+def test_no_two_categories_share_their_letters():
+    assert len({rule.id[:3] for rule in RULES}) == len({rule.category for rule in RULES})
 
 
 def test_markdown_lines_outside_tables_fit_100_characters():

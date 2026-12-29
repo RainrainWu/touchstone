@@ -7,7 +7,7 @@ branding:
 
 inputs:
   rules:
-    description: Bundles (core, service, infrastructure) or single rules (S1), split by spaces or lines
+    description: Bundles (core, service, infrastructure) or single rules (SE-001), split by spaces or lines
     required: false
     default: core
   exclude:

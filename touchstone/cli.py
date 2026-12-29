@@ -16,7 +16,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("list", help="list the bundles and their rules")
     export = commands.add_parser("export", help="write the chosen rules as one Markdown document")
-    export.add_argument("names", nargs="+", metavar="name", help="a bundle (core) or a rule's ID (S1)")
+    export.add_argument("names", nargs="+", metavar="name", help="a bundle (core) or a rule's ID (SE-001)")
     export.add_argument("--exclude", action="append", default=[], metavar="name", help="leave out a bundle or a rule")
     export.add_argument("--output", type=Path, help="the file to write, instead of standard output")
     export.add_argument("--check", action="store_true", help="fail when --output differs, and write nothing")

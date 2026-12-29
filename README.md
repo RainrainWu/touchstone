@@ -8,7 +8,7 @@ the same for a change.
 
 | ID | Description | Where to look | Severity | Exceptions |
 |---|---|---|---|---|
-| F5 | The change's own errors are not raised correctly, or carry no information | Raise sites and error paths: failures classified (transient or permanent, the caller's or ours) and handled where someone can act on them, the original cause kept, and no catch so broad that it hides real errors | Must-fix when a failure is swallowed or misreported; should-fix when only the message lacks context | Errors the repository deliberately converts at one boundary |
+| FU-005 | The change's own errors are not raised correctly, or carry no information | Raise sites and error paths: failures classified (transient or permanent, the caller's or ours) and handled where someone can act on them, the original cause kept, and no catch so broad that it hides real errors | Must-fix when a failure is swallowed or misreported; should-fix when only the message lacks context | Errors the repository deliberately converts at one boundary |
 
 An AI model applies the rules by judgment. They are not a linter, and two runs can differ.
 
@@ -22,7 +22,7 @@ An AI model applies the rules by judgment. They are not a linter, and two runs c
 
 The rules live in [`touchstone/rules/`](touchstone/rules), a table per category. Each rule is in one
 bundle, so bundles add up without overlap. Everywhere below, name a whole bundle or a single rule
-by its ID, such as `S1`.
+by its ID, such as `SE-001`.
 
 ## Review pull requests
 
@@ -58,7 +58,7 @@ never approves, blocks or changes code.
 | To | Set |
 |---|---|
 | choose the criteria | `rules` (default `core`) and `exclude`: bundles or rules, split by spaces or lines |
-| state an exception | `extra-prompt`, by ID: `Treat V1 as should-fix.` |
+| state an exception | `extra-prompt`, by ID: `Treat VE-001 as should-fix.` |
 | tune the run | `claude-model`, `max-turns` |
 | sign in another way | `claude-code-oauth-token`, or the keyless `anthropic-federation-*` inputs |
 
@@ -74,8 +74,8 @@ Export the rules you need as one Markdown document, with [uv](https://docs.astra
 ```bash
 alias touchstone='uvx --from git+https://github.com/RainrainWu/touchstone@v1 touchstone'
 touchstone list
-touchstone export core U4 --output docs/review-criteria.md
-touchstone export core --exclude P5 --output docs/review-criteria.md
+touchstone export core UT-004 --output docs/review-criteria.md
+touchstone export core --exclude PC-005 --output docs/review-criteria.md
 ```
 
 Keep the copy as it is. In CI, run the same command with `--check` at a pinned release (`@v1.0.0`):
@@ -93,4 +93,4 @@ instructions, and point it at the file:
   ([documentation](https://docs.github.com/en/copilot/how-tos/custom-instructions/adding-repository-custom-instructions-for-github-copilot)).
   `--check` cannot compare that file, because of the frontmatter.
 
-Write exceptions in your own instructions, by ID: `Ignore P5 in scripts/.`
+Write exceptions in your own instructions, by ID: `Ignore PC-005 in scripts/.`
