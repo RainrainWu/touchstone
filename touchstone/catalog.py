@@ -1,6 +1,7 @@
-"""The rules: read from the bundles, selected by name, rendered as one document."""
+"""The rules: read from their categories' files, grouped in bundles, selected by name, rendered as one document."""
 
 import re
+import tomllib
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
@@ -30,19 +31,26 @@ class Bundle:
     rules: tuple[Rule, ...]
 
 
-def parse_bundle(name: str, text: str) -> Bundle:
-    """Read a bundle: its purpose under the title, then a rule per level-three heading."""
-    head, *parts = re.split(r"^### ", re.sub(r"^## .*\n", "", text, flags=re.MULTILINE), flags=re.MULTILINE)
-    rules = (part.partition("\n") for part in parts)
-    return Bundle(
-        name, " ".join(head.partition("\n")[2].split()), tuple(Rule(title, body.strip()) for title, _, body in rules)
-    )
+def parse_rules(text: str) -> tuple[Rule, ...]:
+    """Read a category's file: a rule per level-two heading."""
+    parts = (part.partition("\n") for part in re.split(r"^## ", text, flags=re.MULTILINE)[1:])
+    return tuple(Rule(name, body.strip()) for name, _, body in parts)
+
+
+def load_rules() -> dict[str, Rule]:
+    """Read every category's rules, by name."""
+    paths = sorted((ROOT / "rules").glob("*.md"))
+    return {rule.name: rule for path in paths for rule in parse_rules(path.read_text(encoding="utf-8"))}
 
 
 def load_bundles() -> tuple[Bundle, ...]:
-    """Read every bundle, core first."""
-    paths = sorted((ROOT / "bundles").glob("*.md"), key=lambda path: (path.stem != "core", path.stem))
-    return tuple(parse_bundle(path.stem, path.read_text(encoding="utf-8")) for path in paths)
+    """Read every bundle with its rules, in the order bundles.toml lists them."""
+    rules = load_rules()
+    bundles = tomllib.loads((ROOT / "bundles.toml").read_text(encoding="utf-8"))
+    return tuple(
+        Bundle(name, bundle["purpose"], tuple(rules[rule] for rule in bundle["rules"]))
+        for name, bundle in bundles.items()
+    )
 
 
 def expand(bundles: Iterable[Bundle], names: Iterable[str]) -> set[str]:

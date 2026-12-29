@@ -6,7 +6,7 @@ fine. Import the rules you need, or let the built-in GitHub Action review with t
 A touchstone is the dark stone that shows how pure gold is by the streak it leaves. These rules do
 the same for a change.
 
-> ### function/error-handling
+> ### function/mishandled-error
 > The change's own errors are not raised correctly, or carry no information.
 > - **Look at:** raise sites and error paths: failures classified (transient or permanent, the
 >   caller's or ours) and handled where someone can act on them, the original cause kept, and no
@@ -21,12 +21,13 @@ An AI model applies the rules by judgment. They are not a linter, and two runs c
 
 | Bundle | Rules | Covers | For |
 |---|---|---|---|
-| [`core`](touchstone/bundles/core.md) | 18 | Consistency, leaked secrets, function, practice, tests, wrong calls | Every repository |
-| [`service`](touchstone/bundles/service.md) | 7 | Authorization, input validation, external clients, logs, metrics, migrations | Backend services, APIs, workers |
-| [`infrastructure`](touchstone/bundles/infrastructure.md) | 4 | Pinned sources, valid inputs, environments in step, deployment flow | Terraform, workflow definitions |
+| `core` | 18 | Consistency, leaked secrets, function, practice, tests, wrong calls | Every repository |
+| `service` | 6 | Authorization, input validation, external clients, logs, metrics | Backend services, APIs, workers |
+| `infrastructure` | 4 | Pinned sources, valid inputs, environments in step, deployment flow and data migrations | Terraform, workflow definitions, migrations |
 
-Each rule lives in one bundle, so bundles add up without overlap. Everywhere below, name a whole
-bundle or a single rule such as `security/leaked-secret`.
+The rules live in [`touchstone/rules/`](touchstone/rules), one file per category. Each rule is in one
+bundle, so bundles add up without overlap. Everywhere below, name a whole bundle or a single rule
+such as `security/leaked-secret`.
 
 ## Review pull requests
 
@@ -78,8 +79,8 @@ Export the rules you need as one Markdown document, with [uv](https://docs.astra
 ```bash
 alias touchstone='uvx --from git+https://github.com/RainrainWu/touchstone@v1 touchstone'
 touchstone list
-touchstone export core infrastructure/unpinned-source --output docs/review-criteria.md
-touchstone export core --exclude practice/type-annotation --output docs/review-criteria.md
+touchstone export core utility/unpinned-source --output docs/review-criteria.md
+touchstone export core --exclude practice/bad-annotation --output docs/review-criteria.md
 ```
 
 Keep the copy as it is. In CI, run the same command with `--check` at a pinned release (`@v1.0.0`):
@@ -96,5 +97,5 @@ Then point your reviewer at the file:
   ([documentation](https://docs.github.com/en/copilot/how-tos/custom-instructions/adding-repository-custom-instructions-for-github-copilot)).
   `--check` cannot compare that file, because of the frontmatter.
 
-Write exceptions in your own instructions, by rule name: `Ignore practice/type-annotation in
+Write exceptions in your own instructions, by rule name: `Ignore practice/bad-annotation in
 scripts/.`

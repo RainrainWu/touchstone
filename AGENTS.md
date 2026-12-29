@@ -5,7 +5,8 @@ them. It is public: never write a company's code, names or systems here.
 
 | Part | Where |
 |---|---|
-| Rules, one file per bundle | `touchstone/bundles/` |
+| Rules, one file per category | `touchstone/rules/` |
+| Which rules each bundle holds | `touchstone/bundles.toml` |
 | How to judge with them, at the top of every export | `touchstone/guide.md` |
 | The action's own instructions to Claude | `touchstone/review.md` |
 | Reading, selecting and rendering rules, without side effects | `touchstone/catalog.py` |
@@ -15,8 +16,8 @@ them. It is public: never write a company's code, names or systems here.
 
 ## Rules
 
-- A rule is `### category/name`, a sentence, then `Look at`, `Severity` and `Except`, in that order.
-  It holds no examples.
+- A rule is `## category/name`, a sentence, then `Look at`, `Severity` and `Except`, in that order.
+  The name and the sentence state the violation. It holds no examples.
 - A rule lives in one bundle, and a name stays: other repositories refer to it. Renaming or removing
   one is a major release.
 - What applies to every rule goes in `guide.md`; what applies only when the action runs goes in
