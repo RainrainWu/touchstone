@@ -1,4 +1,4 @@
-"""The rules: read from their categories' files, grouped in bundles, selected by name, rendered as one document."""
+"""The rules: read from their categories' tables, grouped in bundles, selected, rendered as one document."""
 
 import re
 import tomllib
@@ -8,20 +8,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = "https://github.com/RainrainWu/touchstone"
+HEADER = "| ID | Description | Where to look | Severity | Exceptions |\n|---|---|---|---|---|"
 
 
-class UnknownNameError(ValueError):
+class UnknownRuleError(ValueError):
     pass
 
 
 @dataclass(frozen=True)
 class Rule:
-    name: str
-    body: str
-
-    @property
-    def category(self) -> str:
-        return self.name.partition("/")[0]
+    id: str
+    category: str
+    description: str
+    row: str
 
 
 @dataclass(frozen=True)
@@ -32,15 +31,16 @@ class Bundle:
 
 
 def parse_rules(text: str) -> tuple[Rule, ...]:
-    """Read a category's file: a rule per level-two heading."""
-    parts = (part.partition("\n") for part in re.split(r"^## ", text, flags=re.MULTILINE)[1:])
-    return tuple(Rule(name, body.strip()) for name, _, body in parts)
+    """Read a category's file: a heading, then a table with a rule per row."""
+    category = text.partition("\n")[0].removeprefix("# ")
+    rows = re.finditer(r"^\| ([A-Z]{2}-\d{3}) \| (.+?) \|.*\|$", text, flags=re.MULTILINE)
+    return tuple(Rule(row[1], category, row[2], row[0]) for row in rows)
 
 
 def load_rules() -> dict[str, Rule]:
-    """Read every category's rules, by name."""
+    """Read every category's rules, by ID."""
     paths = sorted((ROOT / "rules").glob("*.md"))
-    return {rule.name: rule for path in paths for rule in parse_rules(path.read_text(encoding="utf-8"))}
+    return {rule.id: rule for path in paths for rule in parse_rules(path.read_text(encoding="utf-8"))}
 
 
 def load_bundles() -> tuple[Bundle, ...]:
@@ -54,31 +54,31 @@ def load_bundles() -> tuple[Bundle, ...]:
 
 
 def expand(bundles: Iterable[Bundle], names: Iterable[str]) -> set[str]:
-    """Turn names of bundles and rules into names of rules."""
-    known = {rule.name: {rule.name} for bundle in bundles for rule in bundle.rules}
-    known |= {bundle.name: {rule.name for rule in bundle.rules} for bundle in bundles}
+    """Turn names of bundles and IDs of rules into IDs of rules."""
+    known = {rule.id: {rule.id} for bundle in bundles for rule in bundle.rules}
+    known |= {bundle.name: {rule.id for rule in bundle.rules} for bundle in bundles}
     names = list(names)
     if unknown := sorted(set(names) - known.keys()):
-        raise UnknownNameError(f"no bundle or rule is named {', '.join(unknown)}; `touchstone list` shows them all")
+        raise UnknownRuleError(f"no bundle or rule is called {', '.join(unknown)}; `touchstone list` shows them all")
     return {rule for name in names for rule in known[name]}
 
 
 def select(bundles: Iterable[Bundle], names: Iterable[str], exclude: Iterable[str] = ()) -> tuple[Rule, ...]:
-    """Pick rules by the name of a bundle or a rule, in the bundles' order."""
+    """Pick rules by the name of a bundle or the ID of a rule, in the bundles' order."""
     bundles = tuple(bundles)
     chosen = expand(bundles, names) - expand(bundles, exclude)
     if not chosen:
-        raise UnknownNameError("no rule is selected")
-    return tuple(rule for bundle in bundles for rule in bundle.rules if rule.name in chosen)
+        raise UnknownRuleError("no rule is selected")
+    return tuple(rule for bundle in bundles for rule in bundle.rules if rule.id in chosen)
 
 
 def render(rules: Iterable[Rule]) -> str:
-    """Write the rules by category."""
+    """Write a table of rules per category, in the order of their IDs."""
     categories: dict[str, list[Rule]] = {}
     for rule in rules:
         categories.setdefault(rule.category, []).append(rule)
     sections = [f"<!-- Exported from {SOURCE}; change the rules there. -->", "# Review criteria"]
     for category, members in categories.items():
-        sections.append(f"## {category.capitalize()}")
-        sections += [f"### {rule.name}\n{rule.body}" for rule in members]
+        rows = [rule.row for rule in sorted(members, key=lambda rule: rule.id)]
+        sections += [f"## {category}", "\n".join([HEADER, *rows])]
     return "\n\n".join(sections) + "\n"

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from touchstone.catalog import load_bundles
+from touchstone.catalog import HEADER, load_bundles
 
 ROOT = Path(__file__).parent.parent
 README = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -22,5 +22,6 @@ def test_readme_shows_the_example_workflow():
 
 
 def test_readme_quotes_a_rule_as_it_is():
-    quote = "\n".join(re.findall(r"^> ?(.*)$", README, flags=re.MULTILINE))
-    assert quote.removeprefix("### ") in {f"{rule.name}\n{rule.body}" for b in load_bundles() for rule in b.rules}
+    row = re.search(rf"^{re.escape(HEADER)}\n(.*)$", README, flags=re.MULTILINE)
+    assert row
+    assert row[1] in {rule.row for bundle in load_bundles() for rule in bundle.rules}

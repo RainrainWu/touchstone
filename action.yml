@@ -7,7 +7,7 @@ branding:
 
 inputs:
   rules:
-    description: Bundles (core, service, infrastructure) or single rules (security/leaked-secret), split by spaces or lines
+    description: Bundles (core, service, infrastructure) or single rules (SE-001), split by spaces or lines
     required: false
     default: core
   exclude:
@@ -15,7 +15,7 @@ inputs:
     required: false
     default: ""
   extra-prompt:
-    description: Instructions of your own, such as an exception to a rule by its name
+    description: Instructions of your own, such as an exception to a rule by its ID
     required: false
     default: ""
 

@@ -6,14 +6,9 @@ fine. Import the rules you need, or let the built-in GitHub Action review with t
 A touchstone is the dark stone that shows how pure gold is by the streak it leaves. These rules do
 the same for a change.
 
-> ### function/mishandled-error
-> The change's own errors are not raised correctly, or carry no information.
-> - **Look at:** raise sites and error paths: failures classified (transient or permanent, the
->   caller's or ours) and handled where someone can act on them, the original cause kept, and no
->   catch so broad that it hides real errors.
-> - **Severity:** must-fix when a failure is swallowed or misreported; should-fix when only the
->   message lacks context.
-> - **Except:** errors the repository deliberately converts at one boundary.
+| ID | Description | Where to look | Severity | Exceptions |
+|---|---|---|---|---|
+| FU-005 | The change's own errors are not raised correctly, or carry no information | Raise sites and error paths: failures classified (transient or permanent, the caller's or ours) and handled where someone can act on them, the original cause kept, and no catch so broad that it hides real errors | Must-fix when a failure is swallowed or misreported; should-fix when only the message lacks context | Errors the repository deliberately converts at one boundary |
 
 An AI model applies the rules by judgment. They are not a linter, and two runs can differ.
 
@@ -25,9 +20,9 @@ An AI model applies the rules by judgment. They are not a linter, and two runs c
 | `service` | 6 | Authorization, input validation, external clients, logs, metrics | Backend services, APIs, workers |
 | `infrastructure` | 4 | Pinned sources, valid inputs, environments in step, deployment flow and data migrations | Terraform, workflow definitions, migrations |
 
-The rules live in [`touchstone/rules/`](touchstone/rules), one file per category. Each rule is in one
+The rules live in [`touchstone/rules/`](touchstone/rules), a table per category. Each rule is in one
 bundle, so bundles add up without overlap. Everywhere below, name a whole bundle or a single rule
-such as `security/leaked-secret`.
+by its ID, such as `SE-001`.
 
 ## Review pull requests
 
@@ -63,7 +58,7 @@ never approves, blocks or changes code.
 | To | Set |
 |---|---|
 | choose the criteria | `rules` (default `core`) and `exclude`: bundles or rules, split by spaces or lines |
-| state an exception | `extra-prompt`, by rule name: `Treat verification/untested-logic as should-fix.` |
+| state an exception | `extra-prompt`, by ID: `Treat VE-001 as should-fix.` |
 | tune the run | `claude-model`, `max-turns` |
 | sign in another way | `claude-code-oauth-token`, or the keyless `anthropic-federation-*` inputs |
 
@@ -79,8 +74,8 @@ Export the rules you need as one Markdown document, with [uv](https://docs.astra
 ```bash
 alias touchstone='uvx --from git+https://github.com/RainrainWu/touchstone@v1 touchstone'
 touchstone list
-touchstone export core utility/unpinned-source --output docs/review-criteria.md
-touchstone export core --exclude practice/bad-annotation --output docs/review-criteria.md
+touchstone export core UT-004 --output docs/review-criteria.md
+touchstone export core --exclude PC-005 --output docs/review-criteria.md
 ```
 
 Keep the copy as it is. In CI, run the same command with `--check` at a pinned release (`@v1.0.0`):
@@ -98,5 +93,4 @@ instructions, and point it at the file:
   ([documentation](https://docs.github.com/en/copilot/how-tos/custom-instructions/adding-repository-custom-instructions-for-github-copilot)).
   `--check` cannot compare that file, because of the frontmatter.
 
-Write exceptions in your own instructions, by rule name: `Ignore practice/bad-annotation in
-scripts/.`
+Write exceptions in your own instructions, by ID: `Ignore PC-005 in scripts/.`

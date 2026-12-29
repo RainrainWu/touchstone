@@ -15,12 +15,16 @@ them. It is public: never write a company's code, names or systems here.
 
 ## Rules
 
-- A rule is `## category/name`, a sentence, then `Look at`, `Severity` and `Except`, in that order.
-  The name and the sentence state the violation. It holds no examples.
-- A rule lives in one bundle, and a name stays: other repositories refer to it. Renaming or removing
-  one is a major release.
-- An export holds violations only. How to judge with them belongs to the reader who imports them; for
-  the action, that is `review.md`.
+- A category is a table, and a rule is a row: ID, description, where to look, severity and
+  exceptions, left empty when there are none. The description states the violation. It holds no
+  examples.
+- An ID is the category's two letters and the next free number, as in `FU-004`. The letters are the
+  first two of the category; practice takes `PC`, because `PR-004` reads as a pull request. An ID
+  stays: other repositories refer to it, so never renumber or reuse one. Removing a rule is a major
+  release.
+- A rule lives in one bundle.
+- An export holds violations only. How to judge with them belongs to the reader who imports them;
+  for the action, that is `review.md`.
 - The package has no dependencies, because the action runs it with the runner's `python3`.
 - The action's inputs reach the script as `TOUCHSTONE_*` variables, never inside it. Claude may only
   read and comment on the one pull request; keep `dontAsk`, since the wrapped action's default mode

@@ -1,44 +1,26 @@
-# Which rules each bundle holds: every rule in one bundle, in the order an export lists them.
+# Which rules each bundle holds: every rule in one bundle.
 
 [core]
 purpose = "Any code repository: consistency, leaked secrets, function, practice, tests and wrong calls."
 rules = [
-    "consistency/duplicate-package",
-    "consistency/style-break",
-    "consistency/misplaced-code",
-    "security/leaked-secret",
-    "function/missing-requirement",
-    "function/uncovered-case",
-    "function/duplicated-logic",
-    "function/regression",
-    "function/mishandled-error",
-    "practice/unidiomatic-code",
-    "practice/rigid-structure",
-    "practice/misleading-name",
-    "practice/loose-type",
-    "practice/bad-annotation",
-    "verification/untested-logic",
-    "verification/duplicate-fixture",
-    "verification/redundant-test",
-    "interface/wrong-call",
+    "CO-001", "CO-002", "CO-003",
+    "SE-001",
+    "FU-001", "FU-002", "FU-003", "FU-004", "FU-005",
+    "PC-001", "PC-002", "PC-003", "PC-004", "PC-005",
+    "VE-001", "VE-002", "VE-003",
+    "IN-003",
 ]
 
 [service]
 purpose = "Backend services, APIs and workers: authorization, validation, external clients, logs and metrics."
 rules = [
-    "security/authorization-hole",
-    "interface/unvalidated-input",
-    "interface/scattered-client",
-    "interface/leaked-model",
-    "utility/missing-log",
-    "utility/bad-metric",
+    "SE-002",
+    "IN-001", "IN-002", "IN-004",
+    "UT-001", "UT-002",
 ]
 
 [infrastructure]
 purpose = "Infrastructure code, workflow definitions and data migrations, such as Terraform and GitHub Actions."
 rules = [
-    "utility/unpinned-source",
-    "utility/unknown-input",
-    "utility/environment-drift",
-    "utility/miswired-deployment",
+    "UT-003", "UT-004", "UT-005", "UT-006",
 ]

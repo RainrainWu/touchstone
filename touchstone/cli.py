@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from touchstone.action import InputError, build_arguments, build_prompt, format_outputs
-from touchstone.catalog import UnknownNameError, load_bundles, render, select
+from touchstone.catalog import UnknownRuleError, load_bundles, render, select
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -16,7 +16,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("list", help="list the bundles and their rules")
     export = commands.add_parser("export", help="write the chosen rules as one Markdown document")
-    export.add_argument("names", nargs="+", metavar="name", help="a bundle (core) or a rule (security/leaked-secret)")
+    export.add_argument("names", nargs="+", metavar="name", help="a bundle (core) or a rule's ID (SE-001)")
     export.add_argument("--exclude", action="append", default=[], metavar="name", help="leave out a bundle or a rule")
     export.add_argument("--output", type=Path, help="the file to write, instead of standard output")
     export.add_argument("--check", action="store_true", help="fail when --output differs, and write nothing")
@@ -27,7 +27,7 @@ def build_parser() -> argparse.ArgumentParser:
 def list_rules() -> str:
     """List each bundle with its purpose and its rules."""
     return "\n".join(
-        "\n".join([f"{bundle.name}: {bundle.purpose}", *(f"  {rule.name}" for rule in bundle.rules)])
+        "\n".join([f"{bundle.name}: {bundle.purpose}", *(f"  {rule.id}  {rule.description}" for rule in bundle.rules)])
         for bundle in load_bundles()
     )
 
@@ -60,7 +60,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
             outputs = {"prompt": build_prompt(os.environ), "claude-args": build_arguments(os.environ)}
             with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as file:
                 file.write(format_outputs(outputs))
-    except (UnknownNameError, InputError) as error:
+    except (UnknownRuleError, InputError) as error:
         print(f"touchstone: {error}", file=sys.stderr)
         return 2
     return 0
