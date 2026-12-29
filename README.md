@@ -10,6 +10,12 @@ the same for a change.
 |---|---|---|---|---|
 | FU-005 | The change's own errors are not raised correctly, or carry no information | Raise sites and error paths: failures classified (transient or permanent, the caller's or ours) and handled where someone can act on them, the original cause kept, and no catch so broad that it hides real errors | Must-fix when a failure is swallowed or misreported; should-fix when only the message lacks context | Errors the repository deliberately converts at one boundary |
 
+| Severity | Meaning |
+|---|---|
+| Must-fix | Merging it causes harm you can name |
+| Should-fix | Nothing breaks now, but the next change pays for it |
+| Must-check | The change alone cannot tell, so its author confirms before merging. Not a defect, and it never blocks |
+
 An AI model applies the rules by judgment. They are not a linter, and two runs can differ.
 
 ## Choose the rules
@@ -27,9 +33,9 @@ Start from `baseline`, then add the others that fit: each holds only what `basel
 
 | Bundle | Rules | For |
 |---|---|---|
-| `baseline` | 21 | Every repository: consistency, leaked secrets, function, rigor, tests and wrong calls |
+| `baseline` | 23 | Every repository: consistency, leaked secrets, function, rigor, tests and wrong calls |
 | `web-service` | 6 | Systems that serve over a network, their background jobs and event consumers included |
-| `deployment` | 4 | Deployment and workflow definitions, infrastructure code and data migrations |
+| `deployment` | 5 | Deployment and workflow definitions, infrastructure code and data migrations |
 
 Everywhere below, the same two fields choose the rules. Each takes any mix of bundles and rule IDs,
 such as `baseline web-service UT-004`, but never a whole category:

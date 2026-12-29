@@ -5,7 +5,7 @@
       "CO-001", "CO-002", "CO-003", "CO-005",
       "SE-001",
       "FU-001", "FU-002", "FU-004", "FU-005",
-      "RI-001", "RI-002", "RI-003", "RI-004", "RI-005", "RI-006", "RI-007", "RI-008",
+      "RI-001", "RI-002", "RI-003", "RI-004", "RI-005", "RI-006", "RI-007", "RI-008", "RI-009", "RI-010",
       "VE-001", "VE-002", "VE-003",
       "IN-003"
     ]
@@ -21,7 +21,7 @@
   "deployment": {
     "purpose": "Deployment and workflow definitions, infrastructure code and data migrations",
     "rules": [
-      "UT-003", "UT-004", "UT-005", "UT-006"
+      "UT-003", "UT-004", "UT-005", "UT-006", "UT-007"
     ]
   }
 }
