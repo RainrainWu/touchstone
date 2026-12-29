@@ -13,7 +13,8 @@ The change breaks the design style of the codebase or of its neighbors.
   including the libraries they use for it.
 - **Severity:** must-fix when it crosses a serialization boundary or reaches stored data;
   should-fix otherwise.
-- **Except:** the change follows a convention the repository states.
+- **Except:** the nearest modules are split, which is a question to the author; the change follows a
+  convention the repository states.
 
 ## consistency/misplaced-code
 Code sits outside the module or class that owns its concern.

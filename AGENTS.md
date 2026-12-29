@@ -7,8 +7,7 @@ them. It is public: never write a company's code, names or systems here.
 |---|---|
 | Rules, one file per category | `touchstone/rules/` |
 | Which rules each bundle holds | `touchstone/bundles.toml` |
-| How to judge with them, at the top of every export | `touchstone/guide.md` |
-| The action's own instructions to Claude | `touchstone/review.md` |
+| The action's own instructions to Claude, how to judge included | `touchstone/review.md` |
 | Reading, selecting and rendering rules, without side effects | `touchstone/catalog.py` |
 | The action's prompt and tool permissions | `touchstone/action.py` |
 | Command line | `touchstone/cli.py` |
@@ -20,8 +19,8 @@ them. It is public: never write a company's code, names or systems here.
   The name and the sentence state the violation. It holds no examples.
 - A rule lives in one bundle, and a name stays: other repositories refer to it. Renaming or removing
   one is a major release.
-- What applies to every rule goes in `guide.md`; what applies only when the action runs goes in
-  `review.md`.
+- An export holds violations only. How to judge with them belongs to the reader who imports them; for
+  the action, that is `review.md`.
 - The package has no dependencies, because the action runs it with the runner's `python3`.
 - The action's inputs reach the script as `TOUCHSTONE_*` variables, never inside it. Claude may only
   read and comment on the one pull request; keep `dontAsk`, since the wrapped action's default mode

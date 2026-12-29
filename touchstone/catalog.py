@@ -73,12 +73,11 @@ def select(bundles: Iterable[Bundle], names: Iterable[str], exclude: Iterable[st
 
 
 def render(rules: Iterable[Rule]) -> str:
-    """Write the guide, then the rules by category."""
+    """Write the rules by category."""
     categories: dict[str, list[Rule]] = {}
     for rule in rules:
         categories.setdefault(rule.category, []).append(rule)
-    guide = (ROOT / "guide.md").read_text(encoding="utf-8").strip()
-    sections = [f"<!-- Exported from {SOURCE}; change the rules there. -->", "# Review criteria", guide]
+    sections = [f"<!-- Exported from {SOURCE}; change the rules there. -->", "# Review criteria"]
     for category, members in categories.items():
         sections.append(f"## {category.capitalize()}")
         sections += [f"### {rule.name}\n{rule.body}" for rule in members]

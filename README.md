@@ -23,7 +23,7 @@ An AI model applies the rules by judgment. They are not a linter, and two runs c
 |---|---|---|---|
 | `core` | 18 | Consistency, leaked secrets, function, practice, tests, wrong calls | Every repository |
 | `service` | 6 | Authorization, input validation, external clients, logs, metrics | Backend services, APIs, workers |
-| `infrastructure` | 4 | Pinned sources, valid inputs, environments in step, deployment flow and data migrations | Terraform, workflow definitions, migrations |
+| `infrastructure` | 1 | Deployment flow and data migrations | Deployment and workflow definitions, migrations |
 
 The rules live in [`touchstone/rules/`](touchstone/rules), one file per category. Each rule is in one
 bundle, so bundles add up without overlap. Everywhere below, name a whole bundle or a single rule
@@ -79,14 +79,15 @@ Export the rules you need as one Markdown document, with [uv](https://docs.astra
 ```bash
 alias touchstone='uvx --from git+https://github.com/RainrainWu/touchstone@v1 touchstone'
 touchstone list
-touchstone export core utility/unpinned-source --output docs/review-criteria.md
+touchstone export core utility/miswired-deployment --output docs/review-criteria.md
 touchstone export core --exclude practice/bad-annotation --output docs/review-criteria.md
 ```
 
 Keep the copy as it is. In CI, run the same command with `--check` at a pinned release (`@v1.0.0`):
 it fails when someone edits the copy, or raises the release without exporting again.
 
-Then point your reviewer at the file:
+An export holds the violations only; how to judge with them is your reviewer's part. Point it at the
+file:
 
 - **A Claude Code skill or agent:** link it as a reference to read when reviewing.
 - **Claude Code Review:** export it to the repository root, and include it in `REVIEW.md` with a
