@@ -1,44 +1,13 @@
-# Which rules each bundle holds: every rule in one bundle, in the order an export lists them.
+# Which rules each bundle holds: every rule in one bundle.
 
 [core]
 purpose = "Any code repository: consistency, leaked secrets, function, practice, tests and wrong calls."
-rules = [
-    "consistency/duplicate-package",
-    "consistency/style-break",
-    "consistency/misplaced-code",
-    "security/leaked-secret",
-    "function/missing-requirement",
-    "function/uncovered-case",
-    "function/duplicated-logic",
-    "function/regression",
-    "function/mishandled-error",
-    "practice/unidiomatic-code",
-    "practice/rigid-structure",
-    "practice/misleading-name",
-    "practice/loose-type",
-    "practice/bad-annotation",
-    "verification/untested-logic",
-    "verification/duplicate-fixture",
-    "verification/redundant-test",
-    "interface/wrong-call",
-]
+rules = ["C1", "C2", "C3", "S1", "F1", "F2", "F3", "F4", "F5", "P1", "P2", "P3", "P4", "P5", "V1", "V2", "V3", "I3"]
 
 [service]
 purpose = "Backend services, APIs and workers: authorization, validation, external clients, logs and metrics."
-rules = [
-    "security/authorization-hole",
-    "interface/unvalidated-input",
-    "interface/scattered-client",
-    "interface/leaked-model",
-    "utility/missing-log",
-    "utility/bad-metric",
-]
+rules = ["S2", "I1", "I2", "I4", "U1", "U2"]
 
 [infrastructure]
 purpose = "Infrastructure code, workflow definitions and data migrations, such as Terraform and GitHub Actions."
-rules = [
-    "utility/unpinned-source",
-    "utility/unknown-input",
-    "utility/environment-drift",
-    "utility/miswired-deployment",
-]
+rules = ["U3", "U4", "U5", "U6"]

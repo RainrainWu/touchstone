@@ -28,11 +28,11 @@ def run_action(monkeypatch, tmp_path):
 
 
 def test_prompt_holds_the_instructions_the_chosen_rules_and_the_extra_ones(run_action):
-    code, outputs = run_action(TOUCHSTONE_EXCLUDE="utility/missing-log", TOUCHSTONE_EXTRA_PROMPT="Skip docs/.")
+    code, outputs = run_action(TOUCHSTONE_EXCLUDE="U1", TOUCHSTONE_EXTRA_PROMPT="Skip docs/.")
     assert code == 0
     assert "gh pr diff 12" in outputs["prompt"]
-    assert "### security/authorization-hole" in outputs["prompt"]
-    assert "### utility/missing-log" not in outputs["prompt"]
+    assert "| S2 |" in outputs["prompt"]
+    assert "| U1 |" not in outputs["prompt"]
     assert outputs["prompt"].rstrip().endswith("Skip docs/.")
     assert "{number}" not in outputs["prompt"]
 
