@@ -23,7 +23,8 @@ them. It is public: never write a company's code, names or systems here.
   stays: other repositories refer to it, so never renumber or reuse one. Removing a rule is a major
   release.
 - A category says what kind of violation a rule is; a bundle says what kind of repository needs it.
-  A bundle picks rules from any category, and bundles may overlap. Every rule is in at least one.
+  A bundle picks rules from any category. Every rule is in at least one, and no bundle repeats
+  `baseline`. Add a bundle only when its repositories need a set of rules no other bundle gives.
 - A selection has the same two fields everywhere, `include` and `exclude`: in the action, on the
   command line and in `catalog.Selection`. Each takes bundles and IDs, never a category, so no
   bundle takes a category's name.

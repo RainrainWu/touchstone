@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from touchstone.catalog import CATEGORIES, HEADER, ROOT, load_bundles, load_rules, parse_rules
+from touchstone.catalog import CATEGORIES, DEFAULT_BUNDLE, HEADER, ROOT, load_bundles, load_rules, parse_rules
 
 RULES = list(load_rules().values())
 
@@ -15,6 +15,12 @@ def test_every_category_is_read():
 
 def test_bundles_hold_every_rule_and_only_rules_that_exist():
     assert {rule for bundle in load_bundles().values() for rule in bundle.rules} == {rule.id for rule in RULES}
+
+
+@pytest.mark.parametrize("name", sorted(load_bundles().keys() - {DEFAULT_BUNDLE}))
+def test_no_bundle_repeats_the_baseline(name):
+    bundles = load_bundles()
+    assert not set(bundles[name].rules) & set(bundles[DEFAULT_BUNDLE].rules)
 
 
 @pytest.mark.parametrize("name", load_bundles())

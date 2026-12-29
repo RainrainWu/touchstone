@@ -1,5 +1,5 @@
 {
-  "core": {
+  "baseline": {
     "purpose": "Every repository: consistency, leaked secrets, function, practice, tests and wrong calls",
     "rules": [
       "CO-001", "CO-002", "CO-003",
@@ -10,30 +10,17 @@
       "IN-003"
     ]
   },
-  "service": {
-    "purpose": "Services that answer requests: authorization, input, public interfaces, queries, logs and metrics",
+  "web-service": {
+    "purpose": "Systems that serve over a network, their background jobs and event consumers included",
     "rules": [
       "SE-002",
-      "FU-004",
-      "PC-001", "PC-004",
       "IN-001", "IN-002", "IN-004",
       "UT-001", "UT-002"
     ]
   },
-  "event-driven": {
-    "purpose": "Producers and consumers of events: retries and order, message formats, failures, logs and metrics",
+  "deployment": {
+    "purpose": "Deployment and workflow definitions, infrastructure code and data migrations",
     "rules": [
-      "FU-002", "FU-004", "FU-005",
-      "PC-001", "PC-004",
-      "IN-001", "IN-004",
-      "UT-001", "UT-002"
-    ]
-  },
-  "infrastructure": {
-    "purpose": "Infrastructure code, deployment and workflow definitions, and data migrations",
-    "rules": [
-      "SE-001",
-      "FU-004",
       "UT-003", "UT-004", "UT-005", "UT-006"
     ]
   }

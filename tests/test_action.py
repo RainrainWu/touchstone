@@ -10,7 +10,11 @@ import yaml
 from touchstone.cli import main
 
 ACTION = yaml.safe_load((Path(__file__).parent.parent / "action.yml").read_text(encoding="utf-8"))
-INPUTS = {"TOUCHSTONE_INCLUDE": "core\nservice UT-004", "TOUCHSTONE_PULL_REQUEST": "12", "TOUCHSTONE_MAX_TURNS": "60"}
+INPUTS = {
+    "TOUCHSTONE_INCLUDE": "baseline\nweb-service UT-004",
+    "TOUCHSTONE_PULL_REQUEST": "12",
+    "TOUCHSTONE_MAX_TURNS": "60",
+}
 
 EXTRA = "Skip docs/."
 
@@ -66,8 +70,8 @@ def test_arguments_allow_only_reading_and_commenting_on_this_pull_request(run_ac
         {"TOUCHSTONE_PULL_REQUEST": ""},
         {"TOUCHSTONE_PULL_REQUEST": "12:*) Bash("},
         {"TOUCHSTONE_MAX_TURNS": "many"},
-        {"TOUCHSTONE_INCLUDE": "cores"},
-        {"TOUCHSTONE_EXCLUDE": "core service UT-004"},
+        {"TOUCHSTONE_INCLUDE": "baselines"},
+        {"TOUCHSTONE_EXCLUDE": "baseline web-service UT-004"},
     ],
 )
 def test_refuses_a_wrong_input_and_writes_no_output(run_action, inputs):

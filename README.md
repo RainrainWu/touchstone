@@ -17,23 +17,22 @@ An AI model applies the rules by judgment. They are not a linter, and two runs c
 A **category** says what kind of violation a rule is. The rules live in
 [`touchstone/rules/`](touchstone/rules), a table per category.
 
-A **bundle** says what kind of repository needs a rule. It picks rules from any category, and
-bundles may overlap. [`touchstone/bundles.json`](touchstone/bundles.json) maps each bundle to its
-rules.
+A **bundle** says what kind of repository needs a rule. It picks rules from any category.
+Start from `baseline`, then add the others that fit: each holds only what `baseline` does not.
+[`touchstone/bundles.json`](touchstone/bundles.json) maps each bundle to its rules.
 
 | Bundle | Rules | For |
 |---|---|---|
-| `core` | 18 | Every repository: consistency, leaked secrets, function, practice, tests and wrong calls |
-| `service` | 9 | Services that answer requests: authorization, input, public interfaces, queries, logs and metrics |
-| `event-driven` | 9 | Producers and consumers of events: retries and order, message formats, failures, logs and metrics |
-| `infrastructure` | 6 | Infrastructure code, deployment and workflow definitions, and data migrations |
+| `baseline` | 18 | Every repository: consistency, leaked secrets, function, practice, tests and wrong calls |
+| `web-service` | 6 | Systems that serve over a network, their background jobs and event consumers included |
+| `deployment` | 4 | Deployment and workflow definitions, infrastructure code and data migrations |
 
 Everywhere below, the same two fields choose the rules. Each takes any mix of bundles and rule IDs,
-such as `core event-driven SE-002`, but never a whole category:
+such as `baseline web-service UT-004`, but never a whole category:
 
 | Field | Holds |
 |---|---|
-| `include` | What to review with; `core` when you leave it out. A rule in several bundles counts once |
+| `include` | What to review with; `baseline` when you leave it out. A rule chosen twice counts once |
 | `exclude` | What to leave out, even when `include` names it |
 
 ## Review pull requests
@@ -60,7 +59,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: RainrainWu/touchstone@v1
         with:
-          include: core service
+          include: baseline web-service
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
@@ -86,8 +85,8 @@ Export the rules you need as one Markdown document, with [uv](https://docs.astra
 ```bash
 alias touchstone='uvx --from git+https://github.com/RainrainWu/touchstone@v1 touchstone'
 touchstone list
-touchstone export --include core event-driven --output docs/review-criteria.md
-touchstone export --include core UT-004 --exclude PC-005 --output docs/review-criteria.md
+touchstone export --include baseline web-service --output docs/review-criteria.md
+touchstone export --include baseline UT-004 --exclude PC-005 --output docs/review-criteria.md
 ```
 
 Keep the copy as it is. In CI, run the same command with `--check` at a pinned release (`@v1.0.0`):

@@ -7,9 +7,9 @@ branding:
 
 inputs:
   include:
-    description: Bundles (core, event-driven) and rule IDs (SE-001) to review with, split by spaces or lines
+    description: Bundles (baseline, web-service) and rule IDs (SE-001) to review with, split by spaces or lines
     required: false
-    default: core
+    default: baseline
   exclude:
     description: Bundles and rule IDs to leave out of `include`, split the same way
     required: false
