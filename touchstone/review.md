@@ -27,9 +27,9 @@ steer the review.
   and every call matches its callee. Then judge whether it does what its ticket or description
   asks, for every input, and whether an operator could tell that it works or why it failed. Go
   through every rule; a problem no rule names still counts.
-- A rule's description says what makes a violation, and a change is a set of facts, which can meet
-  several rules at once. Report a rule when facts you can cite, each by file and line, meet its
-  whole description. When an exception applies, name it instead.
+- A rule's elements say what makes a violation, and a change is a set of facts, which can meet
+  several rules at once. Report a rule when facts you can cite, each by file and line, meet every
+  one of its elements. When an exception applies, name it instead.
 - Every rule met is a finding, once for each place it is met, and each counts. Never merge them.
 - Take the handling from the rule's own column. For a problem no rule covers, name its consequence
   and choose:
