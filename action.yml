@@ -6,16 +6,12 @@ branding:
   color: gray-dark
 
 inputs:
-  bundles:
-    description: Bundles of rules (core, event-driven), split by spaces or lines; core when `rules` is empty too
+  include:
+    description: Bundles (core, event-driven) and rule IDs (SE-001) to review with, split by spaces or lines
     required: false
-    default: ""
-  rules:
-    description: Single rules to add, by ID (SE-001), split the same way
-    required: false
-    default: ""
+    default: core
   exclude:
-    description: Rules to leave out, by ID, split the same way
+    description: Bundles and rule IDs to leave out of `include`, split the same way
     required: false
     default: ""
   extra-prompt:
@@ -78,8 +74,7 @@ runs:
       shell: bash
       # Inputs arrive as variables, never inside the script, so none can add shell code.
       env:
-        TOUCHSTONE_BUNDLES: ${{ inputs.bundles }}
-        TOUCHSTONE_RULES: ${{ inputs.rules }}
+        TOUCHSTONE_INCLUDE: ${{ inputs.include }}
         TOUCHSTONE_EXCLUDE: ${{ inputs.exclude }}
         TOUCHSTONE_EXTRA_PROMPT: ${{ inputs.extra-prompt }}
         TOUCHSTONE_CLAUDE_MODEL: ${{ inputs.claude-model }}

@@ -16,13 +16,9 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("list", help="list the rules and the bundles that pick from them")
     export = commands.add_parser("export", help="write the chosen rules as one Markdown document")
-    export.add_argument(
-        "--bundles", action="extend", nargs="+", default=[], metavar="name", help="whole bundles, such as core"
-    )
-    export.add_argument(
-        "--rules", action="extend", nargs="+", default=[], metavar="ID", help="single rules, such as SE-001"
-    )
-    export.add_argument("--exclude", action="extend", nargs="+", default=[], metavar="ID", help="rules to leave out")
+    for option, meaning in (("--include", "to take; core when left out"), ("--exclude", "to leave out")):
+        meaning = f"bundles (core) and rule IDs (SE-001) {meaning}"
+        export.add_argument(option, action="extend", nargs="+", default=[], metavar="name", help=meaning)
     export.add_argument("--output", type=Path, help="the file to write, instead of standard output")
     export.add_argument("--check", action="store_true", help="fail when --output differs, and write nothing")
     commands.add_parser("action", help="write the GitHub Action's step outputs, from TOUCHSTONE_* variables")
@@ -59,7 +55,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
         if options.command == "list":
             print(list_rules())
         elif options.command == "export":
-            selection = Selection(tuple(options.bundles), tuple(options.rules), tuple(options.exclude))
+            selection = Selection(tuple(options.include), tuple(options.exclude))
             return export_rules(selection, options.output, options.check)
         else:
             outputs = {"prompt": build_prompt(os.environ), "claude-args": build_arguments(os.environ)}

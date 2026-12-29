@@ -34,10 +34,9 @@ class Bundle:
 
 @dataclass(frozen=True)
 class Selection:
-    """The rules a reviewer uses: whole bundles, single rules by ID, and IDs to leave out. Empty means core."""
+    """The rules a reviewer uses: each field takes bundles and rule IDs. Including nothing means core."""
 
-    bundles: tuple[str, ...] = ()
-    rules: tuple[str, ...] = ()
+    include: tuple[str, ...] = ()
     exclude: tuple[str, ...] = ()
 
 
@@ -60,22 +59,21 @@ def load_bundles() -> dict[str, Bundle]:
     return {name: Bundle(bundle["purpose"], tuple(bundle["rules"])) for name, bundle in bundles.items()}
 
 
-def refuse_unknown(kind: str, names: Iterable[str], known: Iterable[str]) -> None:
-    """Raise when a name is not a known one."""
-    if unknown := sorted(set(names) - set(known)):
-        raise SelectionError(f"no {kind} is called {', '.join(unknown)}; `touchstone list` shows them all")
+def expand(names: Iterable[str]) -> set[str]:
+    """Turn names of bundles and IDs of rules into IDs of rules."""
+    known = {rule: (rule,) for rule in load_rules()} | {name: bundle.rules for name, bundle in load_bundles().items()}
+    names = set(names)
+    if unknown := sorted(names - known.keys()):
+        raise SelectionError(f"no bundle or rule is called {', '.join(unknown)}; `touchstone list` shows them all")
+    return {rule for name in names for rule in known[name]}
 
 
 def select(selection: Selection) -> tuple[Rule, ...]:
-    """Pick the rules of every chosen bundle and every chosen rule, each once, without the excluded ones."""
-    rules, bundles = load_rules(), load_bundles()
-    refuse_unknown("bundle", selection.bundles, bundles)
-    refuse_unknown("rule", (*selection.rules, *selection.exclude), rules)
-    names = selection.bundles or (() if selection.rules else (DEFAULT_BUNDLE,))
-    chosen = {*selection.rules, *(rule for name in names for rule in bundles[name].rules)} - {*selection.exclude}
+    """Pick the included rules, each once, without the excluded ones."""
+    chosen = expand(selection.include or (DEFAULT_BUNDLE,)) - expand(selection.exclude)
     if not chosen:
         raise SelectionError("no rule is selected")
-    return tuple(rule for rule in rules.values() if rule.id in chosen)
+    return tuple(rule for rule in load_rules().values() if rule.id in chosen)
 
 
 def render(rules: Iterable[Rule]) -> str:

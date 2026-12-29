@@ -31,5 +31,5 @@ jobs:
       - name: Export from the built package, as an importing repository does
         run: |
           uv build --wheel --out-dir "$RUNNER_TEMP/dist"
-          uvx --from "$RUNNER_TEMP"/dist/*.whl touchstone export --bundles core --output "$RUNNER_TEMP/criteria.md"
-          python3 -I touchstone export --bundles core --output "$RUNNER_TEMP/criteria.md" --check
+          uvx --from "$RUNNER_TEMP"/dist/*.whl touchstone export --include core --output "$RUNNER_TEMP/criteria.md"
+          python3 -I touchstone export --include core --output "$RUNNER_TEMP/criteria.md" --check

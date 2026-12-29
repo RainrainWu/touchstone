@@ -28,15 +28,13 @@ rules.
 | `event-driven` | 9 | Producers and consumers of events: retries and order, message formats, failures, logs and metrics |
 | `infrastructure` | 6 | Infrastructure code, deployment and workflow definitions, and data migrations |
 
-Everywhere below, the same three fields choose the rules:
+Everywhere below, the same two fields choose the rules. Each takes any mix of bundles and rule IDs,
+such as `core event-driven SE-002`, but never a whole category:
 
 | Field | Holds |
 |---|---|
-| `bundles` | Bundles; a rule in several of them counts once |
-| `rules` | Single rules to add, by ID |
-| `exclude` | Rules to leave out, by ID |
-
-A category cannot be chosen as a whole. With neither `bundles` nor `rules`, you get `core`.
+| `include` | What to review with; `core` when you leave it out. A rule in several bundles counts once |
+| `exclude` | What to leave out, even when `include` names it |
 
 ## Review pull requests
 
@@ -62,7 +60,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: RainrainWu/touchstone@v1
         with:
-          bundles: core service
+          include: core service
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
@@ -71,7 +69,7 @@ never approves, blocks or changes code.
 
 | To | Set |
 |---|---|
-| choose the rules | `bundles`, `rules` and `exclude`, each split by spaces or lines |
+| choose the rules | `include` and `exclude`, each split by spaces or lines |
 | state an exception | `extra-prompt`, by ID: `Treat VE-001 as should-fix.` |
 | tune the run | `claude-model`, `max-turns` |
 | sign in another way | `claude-code-oauth-token`, or the keyless `anthropic-federation-*` inputs |
@@ -88,8 +86,8 @@ Export the rules you need as one Markdown document, with [uv](https://docs.astra
 ```bash
 alias touchstone='uvx --from git+https://github.com/RainrainWu/touchstone@v1 touchstone'
 touchstone list
-touchstone export --bundles core event-driven --output docs/review-criteria.md
-touchstone export --bundles core --rules UT-004 --exclude PC-005 --output docs/review-criteria.md
+touchstone export --include core event-driven --output docs/review-criteria.md
+touchstone export --include core UT-004 --exclude PC-005 --output docs/review-criteria.md
 ```
 
 Keep the copy as it is. In CI, run the same command with `--check` at a pinned release (`@v1.0.0`):

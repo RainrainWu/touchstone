@@ -17,46 +17,42 @@ def exported(capsys, *arguments):
 
 def test_exports_the_rules_of_several_bundles_and_single_ones_once_each(capsys):
     bundles = load_bundles()
-    rules = exported(capsys, "--bundles", "service", "event-driven", "--rules", "UT-004", "--rules", "FU-002")
+    rules = exported(capsys, "--include", "service", "event-driven", "UT-004", "--include", "FU-002")
     assert set(bundles["service"].rules) & set(bundles["event-driven"].rules)
     assert sorted(rules) == sorted({*bundles["service"].rules, *bundles["event-driven"].rules, "UT-004"})
 
 
 def test_exports_a_table_per_category_in_order(capsys):
-    main(["export", "--bundles", "core", "service"])
+    main(["export", "--include", "core", "service"])
     headings = re.findall(r"^## (.+)$", capsys.readouterr().out, re.MULTILINE)
     assert headings == [category.capitalize() for category in CATEGORIES]
 
 
 def test_exports_single_rules_without_a_bundle(capsys):
-    assert exported(capsys, "--rules", "UT-004", "SE-001") == ["SE-001", "UT-004"]
+    assert exported(capsys, "--include", "UT-004", "SE-001") == ["SE-001", "UT-004"]
 
 
 def test_exports_core_when_nothing_is_chosen(capsys):
     assert exported(capsys) == list(load_bundles()["core"].rules)
 
 
-def test_excludes_a_rule_from_every_bundle(capsys):
-    rules = exported(capsys, "--bundles", "core", "service", "--exclude", "PC-004")
-    assert "PC-005" in rules
-    assert "PC-004" not in rules
+def test_excludes_rules_and_bundles_from_what_is_included(capsys):
+    bundles = load_bundles()
+    rules = exported(capsys, "--include", "core", "service", "--exclude", "PC-005", "event-driven")
+    left_out = {"PC-005", *bundles["event-driven"].rules}
+    assert set(rules) == {*bundles["core"].rules, *bundles["service"].rules} - left_out
 
 
 @pytest.mark.parametrize(
     "arguments",
-    [
-        ["--bundles", "cores"],
-        ["--rules", "core"],
-        ["--exclude", "PC-099"],
-        ["--rules", "SE-001", "--exclude", "SE-001"],
-    ],
+    [["--include", "cores"], ["--exclude", "PC-099"], ["--include", "SE-001", "--exclude", "SE-001"]],
 )
 def test_refuses_an_unknown_name_and_an_empty_choice(arguments, capsys):
     assert main(["export", *arguments]) == 2
     assert capsys.readouterr().out == ""
 
 
-@pytest.mark.parametrize("field", ["--bundles", "--rules", "--exclude"])
+@pytest.mark.parametrize("field", ["--include", "--exclude"])
 @pytest.mark.parametrize("category", CATEGORIES)
 def test_refuses_a_whole_category(field, category):
     assert main(["export", field, category]) == 2
@@ -64,7 +60,7 @@ def test_refuses_a_whole_category(field, category):
 
 def test_check_passes_on_an_exported_file_and_fails_on_an_edited_or_missing_one(tmp_path):
     file = tmp_path / "criteria.md"
-    command = ["export", "--bundles", "core", "--output", str(file)]
+    command = ["export", "--include", "core", "--output", str(file)]
     assert main([*command, "--check"]) == 1
     assert not file.exists()
     assert main(command) == 0

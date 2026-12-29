@@ -10,7 +10,7 @@ import yaml
 from touchstone.cli import main
 
 ACTION = yaml.safe_load((Path(__file__).parent.parent / "action.yml").read_text(encoding="utf-8"))
-INPUTS = {"TOUCHSTONE_BUNDLES": "core\nservice", "TOUCHSTONE_PULL_REQUEST": "12", "TOUCHSTONE_MAX_TURNS": "60"}
+INPUTS = {"TOUCHSTONE_INCLUDE": "core\nservice UT-004", "TOUCHSTONE_PULL_REQUEST": "12", "TOUCHSTONE_MAX_TURNS": "60"}
 
 EXTRA = "Skip docs/."
 
@@ -30,7 +30,7 @@ def run_action(monkeypatch, tmp_path):
 
 
 def test_prompt_holds_the_instructions_the_chosen_rules_and_the_extra_ones(run_action):
-    code, outputs = run_action(TOUCHSTONE_RULES="UT-004", TOUCHSTONE_EXCLUDE="UT-001", TOUCHSTONE_EXTRA_PROMPT=EXTRA)
+    code, outputs = run_action(TOUCHSTONE_EXCLUDE="UT-001", TOUCHSTONE_EXTRA_PROMPT=EXTRA)
     assert code == 0
     assert "gh pr diff 12" in outputs["prompt"]
     assert "| SE-002 |" in outputs["prompt"]
@@ -66,8 +66,8 @@ def test_arguments_allow_only_reading_and_commenting_on_this_pull_request(run_ac
         {"TOUCHSTONE_PULL_REQUEST": ""},
         {"TOUCHSTONE_PULL_REQUEST": "12:*) Bash("},
         {"TOUCHSTONE_MAX_TURNS": "many"},
-        {"TOUCHSTONE_BUNDLES": "cores"},
-        {"TOUCHSTONE_RULES": "core"},
+        {"TOUCHSTONE_INCLUDE": "cores"},
+        {"TOUCHSTONE_EXCLUDE": "core service UT-004"},
     ],
 )
 def test_refuses_a_wrong_input_and_writes_no_output(run_action, inputs):
