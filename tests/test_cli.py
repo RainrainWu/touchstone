@@ -39,13 +39,13 @@ def test_exports_the_baseline_when_nothing_is_chosen(capsys):
 
 def test_excludes_rules_and_bundles_from_what_is_included(capsys):
     bundles = load_bundles()
-    rules = exported(capsys, "--include", "baseline", "web-service", "--exclude", "PC-005", "web-service")
-    assert set(rules) == set(bundles["baseline"].rules) - {"PC-005"}
+    rules = exported(capsys, "--include", "baseline", "web-service", "--exclude", "RI-005", "web-service")
+    assert set(rules) == set(bundles["baseline"].rules) - {"RI-005"}
 
 
 @pytest.mark.parametrize(
     "arguments",
-    [["--include", "baselines"], ["--exclude", "PC-099"], ["--include", "SE-001", "--exclude", "SE-001"]],
+    [["--include", "baselines"], ["--exclude", "RI-099"], ["--include", "SE-001", "--exclude", "SE-001"]],
 )
 def test_refuses_an_unknown_name_and_an_empty_choice(arguments, capsys):
     assert main(["export", *arguments]) == 2

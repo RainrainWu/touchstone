@@ -16,12 +16,18 @@ them. It is public: never write a company's code, names or systems here.
 ## Rules
 
 - A category is a table, and a rule is a row: ID, description, where to look, severity and
-  exceptions, left empty when there are none. The description states the violation. It holds no
-  examples.
-- An ID is the category's two letters and the next free number, as in `FU-004`. The letters are the
-  first two of the category; practice takes `PC`, because `PR-004` reads as a pull request. An ID
-  stays: other repositories refer to it, so never renumber or reuse one. Removing a rule is a major
-  release.
+  exceptions, left empty when there are none. It holds no examples.
+- The description states what makes the violation, in terms a reviewer can check against the code:
+  never a feeling, such as useful or easy to get wrong. Where to look only helps to find it. When to
+  report belongs in the description, and severity says only how bad a violation is.
+- A rule stands alone, because a selection can take it without the others: it never refers to
+  another rule or relies on what its category shares. A change can break several rules at once.
+- An ID is the category's two letters and the number after its highest, as in `FU-004`. The letters
+  are the first two of the category. An ID stays: other repositories refer to it, so never renumber
+  or reuse one, such as `CO-004` and `FU-003`. Removing a rule is a major release.
+- Consistency compares a change with what is around it; Rigor looks at the implementation itself,
+  its correctness included. A wrong comment or document is Rigor; badly split modules are
+  Consistency.
 - A category says what kind of violation a rule is; a bundle says what kind of repository needs it.
   A bundle picks rules from any category. Every rule is in at least one, and no bundle repeats
   `baseline`. Add a bundle only when its repositories need a set of rules no other bundle gives.
