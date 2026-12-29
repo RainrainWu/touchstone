@@ -32,14 +32,14 @@ def test_a_bundle_lists_each_rule_once_in_the_order_of_an_export(name):
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
 def test_rule_fills_every_column_but_the_exceptions(rule):
     _, *cells, exceptions, _ = re.split(r" ?\| ?", rule.row)
-    assert len(cells) == 4
+    assert len(cells) == 5
     assert all(cells)
     assert exceptions != "None"
 
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
-def test_severity_uses_the_three_levels_only(rule):
-    assert re.match(r"(Must-fix|Should-fix|Must-check)\b", rule.row.split(" | ")[3])
+def test_handling_is_one_of_three(rule):
+    assert re.match(r"(Must-fix|Should-fix|Must-check)\b", rule.row.split(" | ")[4])
 
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
