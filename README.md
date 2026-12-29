@@ -23,7 +23,7 @@ Start from `baseline`, then add the others that fit: each holds only what `basel
 
 | Bundle | Rules | For |
 |---|---|---|
-| `baseline` | 18 | Every repository: consistency, leaked secrets, function, practice, tests and wrong calls |
+| `baseline` | 21 | Every repository: consistency, leaked secrets, function, practice, tests and wrong calls |
 | `web-service` | 6 | Systems that serve over a network, their background jobs and event consumers included |
 | `deployment` | 4 | Deployment and workflow definitions, infrastructure code and data migrations |
 
