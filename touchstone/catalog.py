@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SOURCE = "https://github.com/RainrainWu/touchstone"
 CATEGORIES = ("consistency", "security", "function", "practice", "verification", "interface", "utility")
-DEFAULT_BUNDLE = "core"
+DEFAULT_BUNDLE = "baseline"
 HEADER = "| ID | Description | Where to look | Severity | Exceptions |\n|---|---|---|---|---|"
 
 
@@ -34,7 +34,7 @@ class Bundle:
 
 @dataclass(frozen=True)
 class Selection:
-    """The rules a reviewer uses: each field takes bundles and rule IDs. Including nothing means core."""
+    """The rules a reviewer uses: each field takes bundles and rule IDs. Including nothing means baseline."""
 
     include: tuple[str, ...] = ()
     exclude: tuple[str, ...] = ()
