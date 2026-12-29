@@ -6,7 +6,7 @@ them. It is public: never write a company's code, names or systems here.
 | Part | Where |
 |---|---|
 | Rules, one file per category | `touchstone/rules/` |
-| Which rules each bundle holds | `touchstone/bundles.toml` |
+| Which rules each bundle picks | `touchstone/bundles.json` |
 | The action's own instructions to Claude, how to judge included | `touchstone/review.md` |
 | Reading, selecting and rendering rules, without side effects | `touchstone/catalog.py` |
 | The action's prompt and tool permissions | `touchstone/action.py` |
@@ -22,7 +22,10 @@ them. It is public: never write a company's code, names or systems here.
   first two of the category; practice takes `PC`, because `PR-004` reads as a pull request. An ID
   stays: other repositories refer to it, so never renumber or reuse one. Removing a rule is a major
   release.
-- A rule lives in one bundle.
+- A category says what kind of violation a rule is; a bundle says what kind of repository needs it.
+  A bundle picks rules from any category, and bundles may overlap. Every rule is in at least one.
+- A selection has the same three fields everywhere, `bundles`, `rules` and `exclude`: in the action,
+  on the command line and in `catalog.Selection`.
 - An export holds violations only. How to judge with them belongs to the reader who imports them;
   for the action, that is `review.md`.
 - The package has no dependencies, because the action runs it with the runner's `python3`.

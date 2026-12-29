@@ -4,7 +4,9 @@ import secrets
 import shlex
 from collections.abc import Mapping
 
-from touchstone.catalog import ROOT, load_bundles, render, select
+from touchstone.catalog import ROOT, Selection, render, select
+
+SELECTION_INPUTS = ("bundles", "rules", "exclude")
 
 
 class InputError(ValueError):
@@ -22,7 +24,8 @@ def positive_number(inputs: Mapping[str, str], variable: str, meaning: str) -> i
 def build_prompt(inputs: Mapping[str, str]) -> str:
     """Write the review instructions, the criteria and the caller's own instructions."""
     number = positive_number(inputs, "TOUCHSTONE_PULL_REQUEST", "pull-request (empty outside pull request events)")
-    rules = select(load_bundles(), inputs["TOUCHSTONE_RULES"].split(), inputs.get("TOUCHSTONE_EXCLUDE", "").split())
+    chosen = {name: tuple(inputs.get(f"TOUCHSTONE_{name.upper()}", "").split()) for name in SELECTION_INPUTS}
+    rules = select(Selection(**chosen))
     review = (ROOT / "review.md").read_text(encoding="utf-8").replace("{number}", str(number))
     extra = inputs.get("TOUCHSTONE_EXTRA_PROMPT", "").strip()
     return "\n".join([review, render(rules), *([f"# Instructions of this repository\n\n{extra}\n"] if extra else [])])

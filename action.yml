@@ -6,12 +6,16 @@ branding:
   color: gray-dark
 
 inputs:
-  rules:
-    description: Bundles (core, service, infrastructure) or single rules (SE-001), split by spaces or lines
+  bundles:
+    description: Bundles of rules (core, event-driven), split by spaces or lines; core when `rules` is empty too
     required: false
-    default: core
+    default: ""
+  rules:
+    description: Single rules to add, by ID (SE-001), split the same way
+    required: false
+    default: ""
   exclude:
-    description: Bundles or rules to leave out of `rules`, split the same way
+    description: Rules to leave out, by ID, split the same way
     required: false
     default: ""
   extra-prompt:
@@ -74,6 +78,7 @@ runs:
       shell: bash
       # Inputs arrive as variables, never inside the script, so none can add shell code.
       env:
+        TOUCHSTONE_BUNDLES: ${{ inputs.bundles }}
         TOUCHSTONE_RULES: ${{ inputs.rules }}
         TOUCHSTONE_EXCLUDE: ${{ inputs.exclude }}
         TOUCHSTONE_EXTRA_PROMPT: ${{ inputs.extra-prompt }}
