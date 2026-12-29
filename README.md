@@ -23,7 +23,7 @@ An AI model applies the rules by judgment. They are not a linter, and two runs c
 |---|---|---|---|
 | `core` | 18 | Consistency, leaked secrets, function, practice, tests, wrong calls | Every repository |
 | `service` | 6 | Authorization, input validation, external clients, logs, metrics | Backend services, APIs, workers |
-| `infrastructure` | 1 | Deployment flow and data migrations | Deployment and workflow definitions, migrations |
+| `infrastructure` | 4 | Pinned sources, valid inputs, environments in step, deployment flow and data migrations | Terraform, workflow definitions, migrations |
 
 The rules live in [`touchstone/rules/`](touchstone/rules), one file per category. Each rule is in one
 bundle, so bundles add up without overlap. Everywhere below, name a whole bundle or a single rule
@@ -79,7 +79,7 @@ Export the rules you need as one Markdown document, with [uv](https://docs.astra
 ```bash
 alias touchstone='uvx --from git+https://github.com/RainrainWu/touchstone@v1 touchstone'
 touchstone list
-touchstone export core utility/miswired-deployment --output docs/review-criteria.md
+touchstone export core utility/unpinned-source --output docs/review-criteria.md
 touchstone export core --exclude practice/bad-annotation --output docs/review-criteria.md
 ```
 

@@ -35,5 +35,10 @@ rules = [
 ]
 
 [infrastructure]
-purpose = "Deployment and workflow definitions, and data migrations."
-rules = ["utility/miswired-deployment"]
+purpose = "Infrastructure code, workflow definitions and data migrations, such as Terraform and GitHub Actions."
+rules = [
+    "utility/unpinned-source",
+    "utility/unknown-input",
+    "utility/environment-drift",
+    "utility/miswired-deployment",
+]
