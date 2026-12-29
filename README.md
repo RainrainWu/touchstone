@@ -15,7 +15,11 @@ An AI model applies the rules by judgment. They are not a linter, and two runs c
 ## Choose the rules
 
 A **category** says what kind of violation a rule is. The rules live in
-[`touchstone/rules/`](touchstone/rules), a table per category.
+[`touchstone/rules/`](touchstone/rules), a table per category. Two are easy to mix up:
+
+- **Consistency** compares a change with what is around it: one way to do a thing, in one place.
+  Code can be right and still break it, and then whoever reads it has to keep adjusting.
+- **Rigor** looks at the implementation itself: correct, precise and with nothing to spare.
 
 A **bundle** says what kind of repository needs a rule. It picks rules from any category.
 Start from `baseline`, then add the others that fit: each holds only what `baseline` does not.
@@ -23,7 +27,7 @@ Start from `baseline`, then add the others that fit: each holds only what `basel
 
 | Bundle | Rules | For |
 |---|---|---|
-| `baseline` | 21 | Every repository: consistency, leaked secrets, function, practice, tests and wrong calls |
+| `baseline` | 21 | Every repository: consistency, leaked secrets, function, rigor, tests and wrong calls |
 | `web-service` | 6 | Systems that serve over a network, their background jobs and event consumers included |
 | `deployment` | 4 | Deployment and workflow definitions, infrastructure code and data migrations |
 
@@ -86,7 +90,7 @@ Export the rules you need as one Markdown document, with [uv](https://docs.astra
 alias touchstone='uvx --from git+https://github.com/RainrainWu/touchstone@v1 touchstone'
 touchstone list
 touchstone export --include baseline web-service --output docs/review-criteria.md
-touchstone export --include baseline UT-004 --exclude PC-005 --output docs/review-criteria.md
+touchstone export --include baseline UT-004 --exclude RI-005 --output docs/review-criteria.md
 ```
 
 Keep the copy as it is. In CI, run the same command with `--check` at a pinned release (`@v1.0.0`):
@@ -104,4 +108,4 @@ instructions, and point it at the file:
   ([documentation](https://docs.github.com/en/copilot/how-tos/custom-instructions/adding-repository-custom-instructions-for-github-copilot)).
   `--check` cannot compare that file, because of the frontmatter.
 
-Write exceptions in your own instructions, by ID: `Ignore PC-005 in scripts/.`
+Write exceptions in your own instructions, by ID: `Ignore RI-005 in scripts/.`

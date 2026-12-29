@@ -42,6 +42,11 @@ def test_severity_uses_the_two_levels_only(rule):
     assert re.match(r"(Must|Should)-fix", rule.row.split(" | ")[3])
 
 
+@pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
+def test_a_rule_never_refers_to_another(rule):
+    assert re.findall(r"\b[A-Z]{2}-\d{3}\b", rule.row) == [rule.id]
+
+
 @pytest.mark.parametrize("path", sorted((ROOT / "rules").iterdir()), ids=lambda path: path.stem)
 def test_a_file_is_one_table_of_its_category_with_ids_in_order(path):
     text = path.read_text(encoding="utf-8")
