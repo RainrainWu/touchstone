@@ -15,11 +15,12 @@ them. It is public: never write a company's code, names or systems here.
 
 ## Rules
 
-- A category is a table, and a rule is a row: ID, description, where to look,
-  consequence, handling and exceptions, left empty when there are none. It holds no examples.
-- The description states what makes the violation, in terms a reviewer can check against the code:
-  never a feeling, such as useful or easy to get wrong. Where to look only helps to find it. When to
-  report belongs in the description.
+- A category is a table, and a rule is a row: ID, description, elements, where to
+  look, consequence, handling and exceptions, left empty when there are none. It holds no examples.
+- The description names the violation. The elements are what makes it one: a numbered list, all of
+  which a change must meet, in terms a reviewer can check against the code and never a feeling, such
+  as useful or easy to get wrong. When to report belongs there; where to look only helps to find it.
+  An element repeats no exception, and each case that handling tells apart meets every element.
 - The consequence says what happens when the violation stays, in any project, and never how bad it
   is.
 - Handling is Must-fix, Should-fix or Must-check, which asks the author to confirm what the change

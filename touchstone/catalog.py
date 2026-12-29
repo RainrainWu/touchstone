@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = "https://github.com/RainrainWu/touchstone"
 CATEGORIES = ("consistency", "security", "function", "rigor", "verification", "interface", "utility")
 DEFAULT_BUNDLE = "baseline"
-HEADER = "| ID | Description | Where to look | Consequence | Handling | Exceptions |\n|---|---|---|---|---|---|"
+COLUMNS = ("ID", "Description", "Elements", "Where to look", "Consequence", "Handling", "Exceptions")
+HEADER = f"| {' | '.join(COLUMNS)} |\n|{'---|' * len(COLUMNS)}"
 
 
 class SelectionError(ValueError):
