@@ -39,7 +39,7 @@ def test_rule_fills_every_column_but_the_exceptions(rule):
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
 def test_handling_is_one_of_three(rule):
-    assert re.match(r"(Must-fix|Should-fix|Must-check)\b", rule.row.split(" | ")[5])
+    assert re.match(r"(Fix|Raise|Check)\b", rule.row.split(" | ")[5])
 
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
