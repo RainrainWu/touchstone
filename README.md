@@ -38,7 +38,7 @@ then add the others that fit: each holds only what `baseline` does not.
 
 | Bundle | Rules | For |
 |---|---|---|
-| `baseline` | 23 | Every repository: consistency, leaked secrets, function, rigor, tests and wrong calls |
+| `baseline` | 27 | Every repository: consistency, leaked secrets, wide access, function, rigor, tests and wrong calls |
 | `web-service` | 6 | Systems that serve over a network, their background jobs and event consumers included |
 | `deployment` | 5 | Deployment and workflow definitions, infrastructure code and data migrations |
 
