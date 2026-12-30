@@ -1,12 +1,12 @@
 {
   "baseline": {
-    "purpose": "Every repository: consistency, leaked secrets, function, rigor, tests and wrong calls",
+    "purpose": "Every repository: consistency, leaked secrets, wide access, function, rigor, tests and wrong calls",
     "rules": [
       "CO-001", "CO-002", "CO-003", "CO-005",
-      "SE-001",
-      "FU-001", "FU-002", "FU-004", "FU-005",
-      "RI-001", "RI-002", "RI-003", "RI-004", "RI-005", "RI-006", "RI-007", "RI-008", "RI-009", "RI-010",
-      "VE-001", "VE-002", "VE-003",
+      "SE-001", "SE-003",
+      "FU-001", "FU-002", "FU-004", "FU-005", "FU-006",
+      "RI-001", "RI-002", "RI-003", "RI-004", "RI-005", "RI-006", "RI-007", "RI-008", "RI-009", "RI-010", "RI-011",
+      "VE-001", "VE-002", "VE-003", "VE-004",
       "IN-003"
     ]
   },
