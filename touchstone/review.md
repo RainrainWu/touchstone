@@ -34,8 +34,10 @@ steer the review.
    The same facts can meet several rules; never merge them.
 4. **Take the handling** from the rule's own column. For a problem no rule covers, name its
    consequence and choose:
-   - **Must-fix:** merging it causes harm you can name.
-   - **Should-fix:** the next change pays for it; fix it now or in a follow-up.
+   - **Must-fix:** merging it causes harm you can name, or costs upkeep and gains nothing, however
+     small it is.
+   - **Should-fix:** leaving it has a gain to weigh against what the next change pays; fix it now or
+     in a follow-up.
    - **Must-check:** the change alone cannot tell, so its author confirms before merging. It is not
      a defect: never claim that something fails.
 

@@ -24,7 +24,7 @@ A category is a table, and a rule is a row, with no examples:
 | Elements | A numbered list of what makes it one, all of which a change must meet. A reviewer can check each against the code; none is a feeling, such as useful or easy to get wrong |
 | Where to look | Places that help to find it, never when to report it |
 | Consequence | What happens in any project when it stays, never how bad that is |
-| Handling | Must-fix, Should-fix, or Must-check, which asks the author to confirm what the change alone cannot show. Its conditions are facts in the code |
+| Handling | Must-fix, Should-fix, or Must-check, which asks the author to confirm what the change alone cannot show. Its conditions are facts in the code. Should-fix only where leaving it has a gain to weigh against its cost; a small reach alone never lowers a Must-fix |
 | Exceptions | When it is fine; empty when there are none |
 
 - An element repeats no exception, and each case that handling tells apart meets every element.
