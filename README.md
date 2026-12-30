@@ -15,8 +15,8 @@ A change breaks a rule when it meets every element and no exception applies.
 
 | Handling | Meaning |
 |---|---|
-| Must-fix | Fix it before merging |
-| Should-fix | Fix it, now or in a follow-up |
+| Must-fix | Fix it before merging: it does harm, or costs upkeep and gains nothing, however small it is |
+| Should-fix | Fix it, now or in a follow-up: leaving it has a gain to weigh against its cost |
 | Must-check | The change alone cannot tell, so its author confirms before merging. Not a defect, and it never blocks |
 
 How much a violation matters in your project, how far it reaches and when to send a change back are
