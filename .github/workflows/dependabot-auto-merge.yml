@@ -1,6 +1,3 @@
-# Merge Dependabot's patch and minor updates once the required check passes: this turns on GitHub's auto-merge for the
-# PR, which merges it only when the ruleset on main is satisfied (tests). A major update, or a group holding one, stays
-# open for a person. Needs "Allow auto-merge" in the repository's settings.
 name: dependabot auto-merge
 on:
   pull_request:
