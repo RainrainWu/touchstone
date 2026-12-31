@@ -56,7 +56,8 @@ A category is a table, and a rule is a row, with no examples:
 
 - The package has no dependencies, because the action runs it with the runner's `python3`.
 - The findings schema is draft-07 and uses only keywords that Claude Code's `--json-schema` and
-  Claude's structured outputs both take, so a run can be held to it: no `oneOf`, no number limits.
+  Claude's structured outputs both take, because the action holds its run to it: no `oneOf`, no
+  number limits.
   It holds facts about the change, never how much a finding matters in one project.
 - The action's inputs reach the script as `TOUCHSTONE_*` variables, never inside it.
 - Claude may only read and comment on the one pull request; keep `dontAsk`, since the wrapped
