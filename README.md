@@ -44,7 +44,7 @@ rules of each.
 |---|---|---|
 | `baseline` | 27 | Every repository: consistency, leaked secrets, wide access, function, rigor, tests and wrong calls |
 | `web-service` | 7 | Systems that answer requests over a network |
-| `event-driven` | 6 | Systems that handle events or messages, or run jobs in the background |
+| `event-driven` | 7 | Systems that handle events or messages, or run jobs in the background |
 | `deployment` | 5 | Deployment and workflow definitions, infrastructure code and data migrations |
 
 Two fields choose the rules, in the action and on the command line. Neither takes a category:
