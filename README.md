@@ -9,15 +9,18 @@ the same for a change.
 
 | ID | Description | Elements | Where to look | Consequence | Handling | Exceptions |
 |---|---|---|---|---|---|---|
-| FU-005 | The change's own errors are not raised correctly, or carry no information | 1. The changed code raises or receives an error<br>2. The error is swallowed, misclassified, or lacks its cause or context | Raise sites and error paths: failures classified (transient or permanent, the caller's or ours) and handled where someone can act on them; the original cause kept; no catch so broad that it hides real errors | Nobody notices the failure, or nobody can find its cause | Must-fix when a failure is swallowed or misreported; should-fix when only the message lacks context | Errors the repository deliberately converts at one boundary |
+| FU-005 | The change's own errors are not raised correctly, or carry no information | 1. The changed code raises or receives an error<br>2. The error is swallowed, misclassified, or lacks its cause or context | Raise sites and error paths: failures classified (transient or permanent, the caller's or ours) and handled where someone can act on them; the original cause kept; no catch so broad that it hides real errors | Nobody notices the failure, or nobody can find its cause | Fix when a failure is swallowed or misreported; raise when only the message lacks context | Errors the repository deliberately converts at one boundary |
 
 A change breaks a rule when it meets every element and no exception applies.
 
 | Handling | Meaning |
 |---|---|
-| Must-fix | Fix it before merging: it does harm, or costs upkeep and gains nothing, however small it is |
-| Should-fix | Fix it, now or in a follow-up: leaving it has a gain to weigh against its cost |
-| Must-check | The change alone cannot tell, so its author confirms before merging. Not a defect, and it never blocks |
+| Fix | It does harm, is hard to undo later, or gains nothing, however small it is: change it before merging |
+| Raise | Leaving it has a gain as well as a cost, or another way is worth considering: say both sides, and the author decides |
+| Check | Only a fact outside the change can settle it: the author confirms it before merging. Not a defect |
+
+A reviewer who cannot tell whether an element is met, because it depends on an intent written
+nowhere, asks the author to **clarify** it first, and says what the answer would change.
 
 How much a violation matters in your project, how far it reaches and when to send a change back are
 yours to decide. An AI model applies the rules by judgment: they are not a linter, and two runs can
@@ -84,7 +87,7 @@ never approves, blocks or changes code.
 | To | Set |
 |---|---|
 | choose the rules | `include` and `exclude`, each split by spaces or lines |
-| state an exception | `extra-prompt`, by ID: `Treat VE-001 as should-fix.` |
+| state an exception | `extra-prompt`, by ID: `Raise VE-001, whatever its handling says.` |
 | tune the run | `claude-model`, `max-turns` |
 | sign in another way | `claude-code-oauth-token`, or the keyless `anthropic-federation-*` inputs |
 

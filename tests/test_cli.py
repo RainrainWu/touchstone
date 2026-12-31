@@ -65,7 +65,7 @@ def test_check_passes_on_an_exported_file_and_fails_on_an_edited_or_missing_one(
     assert not file.exists()
     assert main(command) == 0
     assert main([*command, "--check"]) == 0
-    file.write_text(file.read_text().replace("Must-fix", "Should-fix", 1))
+    file.write_text(file.read_text().replace("| Fix", "| Raise", 1))
     assert main([*command, "--check"]) == 1
 
 
