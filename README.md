@@ -15,9 +15,12 @@ A change breaks a rule when it meets every element and no exception applies.
 
 | Handling | Meaning |
 |---|---|
-| Fix | It does harm, is hard to undo later, or gains nothing, however small it is: change it before merging |
-| Raise | Leaving it has a gain as well as a cost, or another way is worth considering: say both sides, and the author decides |
 | Check | Only a fact outside the change can settle it: the author confirms it before merging. Not a defect |
+| Raise | Leaving it has a gain as well as a cost, or another way is worth considering: say both sides, and the author decides |
+| Fix | It does harm, is hard to undo later, or gains nothing, however small it is: change it before merging |
+
+They run from the lowest priority to the highest. A rule that lists several does too: take the last
+one whose condition holds.
 
 A reviewer who cannot tell whether an element is met, because it depends on an intent written
 nowhere, asks the author to **clarify** it first, and says what the answer would change.
