@@ -62,6 +62,9 @@ outputs:
   conclusion:
     description: How the review ended (success or failure), whatever it found. Empty when it was skipped, as for a fork
     value: ${{ steps.review.outputs.conclusion }}
+  findings:
+    description: What the review found, as JSON in the form of touchstone/findings.schema.json. Empty when it was skipped
+    value: ${{ steps.review.outputs.structured_output }}
   execution-file:
     description: Path to the log of the review
     value: ${{ steps.review.outputs.execution_file }}

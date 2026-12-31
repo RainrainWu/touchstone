@@ -1,10 +1,11 @@
 """The GitHub Action's prompt and Claude Code arguments."""
 
+import json
 import secrets
 import shlex
 from collections.abc import Mapping
 
-from touchstone.catalog import ROOT, Selection, render, select
+from touchstone.catalog import FINDINGS_SCHEMA, ROOT, Selection, render, select
 
 
 class InputError(ValueError):
@@ -31,7 +32,7 @@ def build_prompt(inputs: Mapping[str, str]) -> str:
 
 
 def build_arguments(inputs: Mapping[str, str]) -> str:
-    """Allow reading the code and commenting on this pull request, and deny everything else."""
+    """Allow only reading the code and commenting on this pull request, and hold the answer to the findings form."""
     number = positive_number(inputs, "TOUCHSTONE_PULL_REQUEST", "pull-request")
     tools = [
         "Read",
@@ -41,7 +42,9 @@ def build_arguments(inputs: Mapping[str, str]) -> str:
         *(f"Bash(gh pr {command} {number}:*)" for command in ("view", "diff", "comment")),
     ]
     turns = positive_number(inputs, "TOUCHSTONE_MAX_TURNS", "max-turns")
+    schema = json.dumps(json.loads(FINDINGS_SCHEMA.read_text(encoding="utf-8")), separators=(",", ":"))
     arguments = ["--permission-mode", "dontAsk", "--max-turns", str(turns), "--allowedTools", *tools]
+    arguments += ["--json-schema", schema]
     if model := inputs.get("TOUCHSTONE_CLAUDE_MODEL", "").strip():
         arguments += ["--model", model]
     return shlex.join(arguments)

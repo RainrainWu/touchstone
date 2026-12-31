@@ -86,7 +86,8 @@ jobs:
 ```
 
 It comments on each line at fault, with its handling and the rule, then sums up in one comment. It
-never approves, blocks or changes code.
+never approves, blocks or changes code. Its output `findings` holds the same as JSON, for
+[your own steps](#read-the-findings).
 
 | To | Set |
 |---|---|
@@ -131,8 +132,20 @@ Write exceptions in your own instructions, by ID: `Ignore RI-005 in scripts/.`
 ## Read the findings
 
 [`touchstone/findings.schema.json`](touchstone/findings.schema.json) is a JSON Schema for what a
-review found, so that a tool or another agent can read it without interpreting prose. Write it to
-your repository, tell your reviewer to answer in it, and keep it current with `--check`:
+review found, so that a tool or another agent can read it without interpreting prose. The action
+gives it as its output `findings`, empty when it skips a pull request. Give the action's step an
+`id`, here `review`, and pass the output as a variable, never inside a script, because it quotes the
+change:
+
+```yaml
+      - if: ${{ steps.review.outputs.findings }}
+        env:
+          FINDINGS: ${{ steps.review.outputs.findings }}
+        run: jq -r '.findings[] | "\(.handling) \(.rule) \(.location.path):\(.location.start_line)"' <<< "$FINDINGS"
+```
+
+For a reviewer of your own, write the schema to your repository, tell the reviewer to answer in it,
+and keep it current with `--check`:
 
 ```bash
 touchstone schema --output docs/findings.schema.json
@@ -174,4 +187,4 @@ touchstone schema --output docs/findings.schema.json
 | `clarify` | `question`, `answer_changes` |
 
 Every field is required. You can add your own, such as how far a finding reaches; ignore any you do
-not know. The action does not write this form yet.
+not know.

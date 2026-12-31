@@ -1,5 +1,6 @@
 """The action's prompt, its arguments and its wiring."""
 
+import json
 import re
 import shlex
 from pathlib import Path
@@ -7,6 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from touchstone.catalog import FINDINGS_SCHEMA
 from touchstone.cli import main
 
 ACTION = yaml.safe_load((Path(__file__).parent.parent / "action.yml").read_text(encoding="utf-8"))
@@ -46,7 +48,9 @@ def test_prompt_holds_the_instructions_the_chosen_rules_and_the_extra_ones(run_a
 
 def test_arguments_allow_only_reading_and_commenting_on_this_pull_request(run_action):
     _, outputs = run_action(TOUCHSTONE_CLAUDE_MODEL="some model; --allowedTools Bash")
-    assert shlex.split(outputs["claude-args"]) == [
+    *arguments, model_flag, model = shlex.split(outputs["claude-args"])
+    assert [model_flag, model] == ["--model", "some model; --allowedTools Bash"]
+    assert arguments[:-2] == [
         "--permission-mode",
         "dontAsk",
         "--max-turns",
@@ -59,9 +63,15 @@ def test_arguments_allow_only_reading_and_commenting_on_this_pull_request(run_ac
         "Bash(gh pr view 12:*)",
         "Bash(gh pr diff 12:*)",
         "Bash(gh pr comment 12:*)",
-        "--model",
-        "some model; --allowedTools Bash",
     ]
+
+
+def test_the_answer_is_held_to_the_findings_schema_and_becomes_an_output(run_action):
+    _, outputs = run_action()
+    flag, schema = shlex.split(outputs["claude-args"])[-2:]
+    assert flag == "--json-schema"
+    assert json.loads(schema) == json.loads(FINDINGS_SCHEMA.read_text(encoding="utf-8"))
+    assert ACTION["outputs"]["findings"]["value"] == "${{ steps.review.outputs.structured_output }}"
 
 
 @pytest.mark.parametrize(
