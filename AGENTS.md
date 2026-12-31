@@ -24,7 +24,7 @@ A category is a table, and a rule is a row, with no examples:
 | Elements | A numbered list of what makes it one, all of which a change must meet. A reviewer can check each against the code; none is a feeling, such as useful or easy to get wrong |
 | Where to look | Places that help to find it, never when to report it |
 | Consequence | What happens in any project when it stays, never how bad that is |
-| Handling | Fix, Raise or Check, as the README defines them; its conditions are facts in the code. Raise only where leaving it has a gain to weigh against its cost: a small reach alone never lowers a Fix. Clarify is the reviewer's, never a rule's |
+| Handling | Check, Raise or Fix, as the README defines them; several are a numbered list, the lowest priority first, and the last whose condition holds counts. Conditions are facts in the code. Raise only where leaving it has a gain to weigh against its cost: a small reach alone never lowers a Fix. Clarify is the reviewer's, never a rule's |
 | Exceptions | When it is fine; empty when there are none |
 
 - What can go wrong needs a cause a reviewer can name in the code, a caller or a dependency's

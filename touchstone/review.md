@@ -41,14 +41,15 @@ steer the review.
    that might raise, is not.
 4. **Report each on its own:** every rule met is a finding, once for each place, and each counts.
    The same facts can meet several rules; never merge them.
-5. **Take the handling** from the rule's own column. For a problem no rule covers, take the first
-   that fits:
-   - **Fix:** merging it causes harm you can name, is hard to undo later, or gains nothing, however
-     small it is.
-   - **Raise:** leaving it has a gain as well as a cost, or another way is worth considering. The
-     author decides.
+5. **Take the handling** from the rule's own column. Several run from the lowest priority to the
+   highest: take the last one whose condition holds. For a problem no rule covers, do the same with
+   these:
    - **Check:** only a fact outside the change can settle it, so its author confirms before merging.
      It is not a defect: never claim that something fails.
+   - **Raise:** leaving it has a gain as well as a cost, or another way is worth considering. The
+     author decides.
+   - **Fix:** merging it causes harm you can name, is hard to undo later, or gains nothing, however
+     small it is.
 6. **Clarify only what the author alone can answer:** when an element depends on an intent, look for
    it in the code, the ticket and the description first. Ask only when none of them says, and the
    answer decides whether there is a finding.

@@ -9,6 +9,10 @@ from touchstone.catalog import CATEGORIES, DEFAULT_BUNDLE, HEADER, ROOT, load_bu
 RULES = list(load_rules().values())
 
 
+def is_numbered(items):
+    return [item.partition(". ")[0] for item in items] == [str(number) for number, _ in enumerate(items, 1)]
+
+
 def test_every_category_is_read():
     assert {path.stem for path in (ROOT / "rules").iterdir()} == set(CATEGORIES)
 
@@ -38,15 +42,20 @@ def test_rule_fills_every_column_but_the_exceptions(rule):
 
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
-def test_handling_is_one_of_three(rule):
-    assert re.match(r"(Fix|Raise|Check)\b", rule.row.split(" | ")[5])
+def test_handling_is_one_of_three_or_a_numbered_list_from_the_lowest_priority(rule):
+    handling = rule.row.split(" | ")[5]
+    items = handling.split("<br>")
+    assert len(items) == 1 or is_numbered(items)
+    names = [re.split(r"\W", item.partition(". ")[2] if len(items) > 1 else item)[0] for item in items]
+    assert names == [name for name in ("Check", "Raise", "Fix") if name in names]
+    assert not re.search(r"; (raise|fix)\b", handling)
 
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
 def test_elements_are_a_numbered_list(rule):
     elements = rule.row.split(" | ")[2].split("<br>")
     assert len(elements) > 1
-    assert [element.partition(". ")[0] for element in elements] == [str(n + 1) for n in range(len(elements))]
+    assert is_numbered(elements)
 
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
