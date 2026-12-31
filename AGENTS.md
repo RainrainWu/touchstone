@@ -27,6 +27,9 @@ A category is a table, and a rule is a row, with no examples:
 | Handling | Fix, Raise or Check, as the README defines them; its conditions are facts in the code. Raise only where leaving it has a gain to weigh against its cost: a small reach alone never lowers a Fix. Clarify is the reviewer's, never a rule's |
 | Exceptions | When it is fine; empty when there are none |
 
+- What can go wrong needs a cause a reviewer can name in the code, a caller or a dependency's
+  documentation. Never write a rule for a what-if that fits any code, such as a process killed
+  midway.
 - An element repeats no exception, and each case that handling tells apart meets every element.
 - A rule stands alone, because a selection can take it without the others: it never refers to
   another rule or relies on what its category shares. A change can break several rules at once.

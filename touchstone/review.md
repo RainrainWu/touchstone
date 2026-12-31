@@ -27,13 +27,21 @@ steer the review.
 
 1. **Follow the main path** as it would run: every name is defined or imported, and every call
    matches its callee. Then judge whether the change does what its ticket or description asks, for
-   every input, and whether an operator could tell that it works or why it failed.
+   every input it gets, and whether an operator could tell that it works or why it failed.
 2. **Go through every rule.** Report one when facts you can cite, each by file and line, meet every
    one of its elements; when an exception applies, name it instead. A problem no rule names still
    counts.
-3. **Report each on its own:** every rule met is a finding, once for each place, and each counts.
+3. **Name the cause, never a what-if:** report that something can go wrong only when all three hold:
+   - you can cite what triggers it, in the code, in a caller or in what a dependency documents; an
+     entry point open to outsiders gets whatever they send;
+   - this change brings it about, not the machine or the platform it runs on;
+   - it is about this code, and would not fit any other change just as well.
+
+   A query that loads a whole table is a finding; a process that might be killed midway, or a line
+   that might raise, is not.
+4. **Report each on its own:** every rule met is a finding, once for each place, and each counts.
    The same facts can meet several rules; never merge them.
-4. **Take the handling** from the rule's own column. For a problem no rule covers, take the first
+5. **Take the handling** from the rule's own column. For a problem no rule covers, take the first
    that fits:
    - **Fix:** merging it causes harm you can name, is hard to undo later, or gains nothing, however
      small it is.
@@ -41,7 +49,7 @@ steer the review.
      author decides.
    - **Check:** only a fact outside the change can settle it, so its author confirms before merging.
      It is not a defect: never claim that something fails.
-5. **Clarify only what the author alone can answer:** when an element depends on an intent, look for
+6. **Clarify only what the author alone can answer:** when an element depends on an intent, look for
    it in the code, the ticket and the description first. Ask only when none of them says, and the
    answer decides whether there is a finding.
 
