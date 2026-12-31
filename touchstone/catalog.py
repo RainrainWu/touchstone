@@ -35,10 +35,10 @@ class Bundle:
 
 @dataclass(frozen=True)
 class Selection:
-    """The rules a reviewer uses: each field takes bundles and rule IDs. Including nothing means baseline."""
+    """The rules a reviewer uses, included by bundle or ID and excluded by ID. Including nothing means baseline."""
 
     include: tuple[str, ...] = ()
-    exclude: tuple[str, ...] = ()
+    exclude_rules: tuple[str, ...] = ()
 
 
 def parse_rules(text: str) -> tuple[Rule, ...]:
@@ -71,10 +71,15 @@ def expand(names: Iterable[str]) -> set[str]:
 
 def select(selection: Selection) -> tuple[Rule, ...]:
     """Pick the included rules, each once, without the excluded ones."""
-    chosen = expand(selection.include or (DEFAULT_BUNDLE,)) - expand(selection.exclude)
+    rules, excluded = load_rules(), set(selection.exclude_rules)
+    if unknown := sorted(excluded - rules.keys()):
+        raise SelectionError(
+            f"only rule IDs can be excluded, not {', '.join(unknown)}; `touchstone list` shows them all"
+        )
+    chosen = expand(selection.include or (DEFAULT_BUNDLE,)) - excluded
     if not chosen:
         raise SelectionError("no rule is selected")
-    return tuple(rule for rule in load_rules().values() if rule.id in chosen)
+    return tuple(rule for rule in rules.values() if rule.id in chosen)
 
 
 def render(rules: Iterable[Rule]) -> str:

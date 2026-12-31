@@ -22,8 +22,9 @@ def positive_number(inputs: Mapping[str, str], variable: str, meaning: str) -> i
 def build_prompt(inputs: Mapping[str, str]) -> str:
     """Write the review instructions, the criteria and the caller's own instructions."""
     number = positive_number(inputs, "TOUCHSTONE_PULL_REQUEST", "pull-request (empty outside pull request events)")
-    include, exclude = (tuple(inputs.get(f"TOUCHSTONE_{name}", "").split()) for name in ("INCLUDE", "EXCLUDE"))
-    rules = select(Selection(include, exclude))
+    names = ("INCLUDE", "EXCLUDE_RULES")
+    include, exclude_rules = (tuple(inputs.get(f"TOUCHSTONE_{name}", "").split()) for name in names)
+    rules = select(Selection(include, exclude_rules))
     review = (ROOT / "review.md").read_text(encoding="utf-8").replace("{number}", str(number))
     extra = inputs.get("TOUCHSTONE_EXTRA_PROMPT", "").strip()
     return "\n".join([review, render(rules), *([f"# Instructions of this repository\n\n{extra}\n"] if extra else [])])

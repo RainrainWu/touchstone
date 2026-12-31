@@ -36,22 +36,23 @@ a table per category. Two are easy to mix up:
 - **Rigor** looks at the implementation itself: correct, precise and with nothing to spare.
 
 A **bundle** says what kind of repository needs a rule, from any category. Start from `baseline`,
-then add the others that fit: each holds only what `baseline` does not.
-[`touchstone/bundles.json`](touchstone/bundles.json) lists their rules.
+then add every other one that fits: each holds only what `baseline` does not, and they share the
+rules that more than one kind needs. [`touchstone/bundles.json`](touchstone/bundles.json) lists the
+rules of each.
 
 | Bundle | Rules | For |
 |---|---|---|
 | `baseline` | 27 | Every repository: consistency, leaked secrets, wide access, function, rigor, tests and wrong calls |
-| `web-service` | 6 | Systems that serve over a network, their background jobs and event consumers included |
+| `web-service` | 7 | Systems that answer requests over a network |
+| `event-driven` | 6 | Systems that handle events or messages, or run jobs in the background |
 | `deployment` | 5 | Deployment and workflow definitions, infrastructure code and data migrations |
 
-Two fields choose the rules, in the action and on the command line. Each takes any mix of bundles
-and rule IDs, such as `baseline web-service UT-004`, but never a whole category:
+Two fields choose the rules, in the action and on the command line. Neither takes a category:
 
 | Field | Holds |
 |---|---|
-| `include` | What to review with; `baseline` when you leave it out. A rule chosen twice counts once |
-| `exclude` | What to leave out, even when `include` names it |
+| `include` | Any mix of bundles and rule IDs, such as `baseline web-service UT-004`; `baseline` when you leave it out. A rule chosen twice counts once |
+| `exclude_rules` (`--exclude-rules` on the command line) | Rule IDs to leave out, even when `include` names them. Never a bundle, which would also take away rules that another one shares |
 
 ## Review pull requests
 
@@ -86,7 +87,7 @@ never approves, blocks or changes code.
 
 | To | Set |
 |---|---|
-| choose the rules | `include` and `exclude`, each split by spaces or lines |
+| choose the rules | `include` and `exclude_rules`, each split by spaces or lines |
 | state an exception | `extra-prompt`, by ID: `Raise VE-001, whatever its handling says.` |
 | tune the run | `claude-model`, `max-turns` |
 | sign in another way | `claude-code-oauth-token`, or the keyless `anthropic-federation-*` inputs |
@@ -104,7 +105,7 @@ Export the rules you need as one Markdown document, with [uv](https://docs.astra
 alias touchstone='uvx --from git+https://github.com/RainrainWu/touchstone@v1 touchstone'
 touchstone list
 touchstone export --include baseline web-service --output docs/review-criteria.md
-touchstone export --include baseline UT-004 --exclude RI-005 --output docs/review-criteria.md
+touchstone export --include baseline UT-004 --exclude-rules RI-005 --output docs/review-criteria.md
 ```
 
 Keep the copy as it is. In CI, run the same command with `--check` at a pinned release (`@v1.0.0`):
