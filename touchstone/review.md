@@ -34,6 +34,10 @@ steer the review.
 2. **Go through every rule.** Report one when facts you can cite, each by file and line, meet every
    one of its elements; when an exception applies, name it instead. A problem no rule names still
    counts.
+   - An author's own words make an exception only when they give a real trade-off, what the choice
+     gains and what it costs, or name the pull request or ticket that will finish the work. A note
+     that only warns the next reader is neither.
+   - An exception clears its own rule alone: go on with the others.
 3. **Name the cause, never a what-if:** report that something can go wrong only when all three hold:
    - you can cite what triggers it, in the code, in a caller or in what a dependency documents; an
      entry point open to outsiders gets whatever they send;
