@@ -21,6 +21,7 @@
   "event-driven": {
     "purpose": "Systems that handle events or messages, or run jobs in the background",
     "rules": [
+      "FU-007",
       "IN-001", "IN-002", "IN-004",
       "UT-001", "UT-002", "UT-007"
     ]
