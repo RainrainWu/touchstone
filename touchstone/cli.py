@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from touchstone.action import InputError, build_arguments, build_prompt, format_outputs
-from touchstone.catalog import Selection, SelectionError, load_bundles, load_rules, render, select
+from touchstone.catalog import FINDINGS_SCHEMA, Selection, SelectionError, load_bundles, load_rules, render, select
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -22,8 +22,10 @@ def build_parser() -> argparse.ArgumentParser:
     }
     for option, meaning in options.items():
         export.add_argument(option, action="extend", nargs="+", default=[], metavar="name", help=meaning)
-    export.add_argument("--output", type=Path, help="the file to write, instead of standard output")
-    export.add_argument("--check", action="store_true", help="fail when --output differs, and write nothing")
+    schema = commands.add_parser("schema", help="write the JSON Schema of a review's findings")
+    for command in (export, schema):
+        command.add_argument("--output", type=Path, help="the file to write, instead of standard output")
+        command.add_argument("--check", action="store_true", help="fail when --output differs, and write nothing")
     commands.add_parser("action", help="write the GitHub Action's step outputs, from TOUCHSTONE_* variables")
     return parser
 
@@ -35,15 +37,14 @@ def list_rules() -> str:
     return "\n".join([*rules, "", *bundles])
 
 
-def export_rules(selection: Selection, output: Path | None, check: bool) -> int:
-    """Write the chosen rules, or check that the file already holds them."""
-    document = render(select(selection))
+def write_document(document: str, output: Path | None, check: bool) -> int:
+    """Write a document, or check that the file already holds it."""
     if output is None:
         print(document, end="")
     elif not check:
         output.write_text(document, encoding="utf-8")
     elif not output.is_file() or output.read_text(encoding="utf-8") != document:
-        print(f"{output} differs from touchstone's rules: export it again without --check", file=sys.stderr)
+        print(f"{output} differs from touchstone's: write it again without --check", file=sys.stderr)
         return 1
     return 0
 
@@ -52,14 +53,16 @@ def main(arguments: Sequence[str] | None = None) -> int:
     """Run one command and return its exit code."""
     parser = build_parser()
     options = parser.parse_args(arguments)
-    if options.command == "export" and options.check and options.output is None:
+    if options.command in ("export", "schema") and options.check and options.output is None:
         parser.error("--check needs --output")
     try:
         if options.command == "list":
             print(list_rules())
         elif options.command == "export":
             selection = Selection(tuple(options.include), tuple(options.exclude_rules))
-            return export_rules(selection, options.output, options.check)
+            return write_document(render(select(selection)), options.output, options.check)
+        elif options.command == "schema":
+            return write_document(FINDINGS_SCHEMA.read_text(encoding="utf-8"), options.output, options.check)
         else:
             outputs = {"prompt": build_prompt(os.environ), "claude-args": build_arguments(os.environ)}
             with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as file:

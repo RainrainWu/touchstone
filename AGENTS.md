@@ -8,6 +8,7 @@ them. It is public: never write a company's code, names or systems here.
 | Rules, one file per category | `touchstone/rules/` |
 | Which rules each bundle picks | `touchstone/bundles.json` |
 | The action's own instructions to Claude, how to judge included | `touchstone/review.md` |
+| The form of a review's findings | `touchstone/findings.schema.json` |
 | Reading, selecting and rendering rules, without side effects | `touchstone/catalog.py` |
 | The action's prompt and tool permissions | `touchstone/action.py` |
 | Command line | `touchstone/cli.py` |
@@ -54,6 +55,9 @@ A category is a table, and a rule is a row, with no examples:
 ## Code
 
 - The package has no dependencies, because the action runs it with the runner's `python3`.
+- The findings schema is draft-07 and uses only keywords that Claude Code's `--json-schema` and
+  Claude's structured outputs both take, so a run can be held to it: no `oneOf`, no number limits.
+  It holds facts about the change, never how much a finding matters in one project.
 - The action's inputs reach the script as `TOUCHSTONE_*` variables, never inside it.
 - Claude may only read and comment on the one pull request; keep `dontAsk`, since the wrapped
   action's default mode can approve other tools.

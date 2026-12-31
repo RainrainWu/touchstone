@@ -127,3 +127,51 @@ instructions, and point it at the file:
   `--check` cannot compare that file, because of the frontmatter.
 
 Write exceptions in your own instructions, by ID: `Ignore RI-005 in scripts/.`
+
+## Read the findings
+
+[`touchstone/findings.schema.json`](touchstone/findings.schema.json) is a JSON Schema for what a
+review found, so that a tool or another agent can read it without interpreting prose. Write it to
+your repository, tell your reviewer to answer in it, and keep it current with `--check`:
+
+```bash
+touchstone schema --output docs/findings.schema.json
+```
+
+```json
+{
+  "commit": "3f1c0d9a7b52e84c6d0f9e1a2b7c4d5e6f708192",
+  "findings": [
+    {
+      "rule": "FU-007",
+      "handling": "fix",
+      "location": { "path": "src/consumer.py", "start_line": 42, "end_line": 45 },
+      "elements": [
+        { "number": 1, "fact": "The queue can deliver a message twice", "reference": "infra/queue.tf:12" },
+        { "number": 2, "fact": "Each run inserts a new row", "reference": "src/consumer.py:44" }
+      ],
+      "problem": "A message delivered twice is stored twice",
+      "consequence": "The daily total is too high, and no error shows it",
+      "fix": "Skip a message whose ID is already stored"
+    }
+  ],
+  "exceptions": []
+}
+```
+
+| Field | Holds |
+|---|---|
+| `rule` | The ID, or `null` for a problem no rule covers. `touchstone list` gives its description |
+| `elements` | What meets each element, and where to see it: `path:line`, or the address of a document |
+| `handling` | `check`, `raise`, `fix` or `clarify`, which decides the fields below |
+| `exceptions` | Places that meet a rule's elements, but where one of its exceptions applies |
+
+| Handling | Also holds |
+|---|---|
+| `check` | `confirm` |
+| `raise` | `problem`, `consequence`, `gain`, `alternative` |
+| `fix` | `problem`, `consequence`, `fix` |
+| `clarify` | `question`, `answer_changes` |
+
+Every field is required. You can add your own, such as how far a finding reaches; ignore any you do
+not know. The action does not write this form yet.

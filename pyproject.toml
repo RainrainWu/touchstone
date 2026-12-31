@@ -10,7 +10,7 @@ requires-python = ">=3.12"  # the runner's own python3 runs the action, so it ha
 touchstone = "touchstone.cli:main"
 
 [dependency-groups]
-dev = ["pytest", "pyyaml", "ruff", "ty"]
+dev = ["jsonschema", "pytest", "pyyaml", "ruff", "ty"]
 
 [build-system]
 requires = ["hatchling"]
