@@ -41,12 +41,12 @@ A category is a table, and a rule is a row, with no examples:
 - **Category:** what kind of violation a rule is. Consistency compares a change with what is around
   it, badly split modules included; Rigor looks at the implementation itself, its correctness and a
   wrong comment or document included.
-- **Bundle:** what kind of repository needs a rule. It picks from any category. Every rule is in at
-  least one, and no bundle repeats `baseline`. Add one only when its repositories need a set of
-  rules no other bundle gives.
-- **Selection:** `include` and `exclude`, the same in the action, on the command line and in
-  `catalog.Selection`. Each takes bundles and IDs, never a category, so no bundle takes a category's
-  name.
+- **Bundle:** what kind of repository needs a rule. It picks from any category. A rule every
+  repository needs is in `baseline` only; any other is in each bundle whose repositories need it, so
+  those overlap. Add one only when its repositories need a set of rules no other bundle gives.
+- **Selection:** `include` takes bundles and IDs, and `exclude_rules` only IDs, because bundles
+  share rules. Both are the same in the action, on the command line and in `catalog.Selection`.
+  Neither takes a category, so no bundle takes a category's name.
 
 ## Code
 

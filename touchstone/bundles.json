@@ -11,11 +11,18 @@
     ]
   },
   "web-service": {
-    "purpose": "Systems that serve over a network, their background jobs and event consumers included",
+    "purpose": "Systems that answer requests over a network",
     "rules": [
       "SE-002",
       "IN-001", "IN-002", "IN-004",
-      "UT-001", "UT-002"
+      "UT-001", "UT-002", "UT-007"
+    ]
+  },
+  "event-driven": {
+    "purpose": "Systems that handle events or messages, or run jobs in the background",
+    "rules": [
+      "IN-001", "IN-002", "IN-004",
+      "UT-001", "UT-002", "UT-007"
     ]
   },
   "deployment": {

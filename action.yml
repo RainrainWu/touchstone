@@ -10,8 +10,8 @@ inputs:
     description: Bundles (baseline, web-service) and rule IDs (SE-001) to review with, split by spaces or lines
     required: false
     default: baseline
-  exclude:
-    description: Bundles and rule IDs to leave out of `include`, split the same way
+  exclude_rules:
+    description: Rule IDs to leave out of `include`, split the same way
     required: false
     default: ""
   extra-prompt:
@@ -75,7 +75,7 @@ runs:
       # Inputs arrive as variables, never inside the script, so none can add shell code.
       env:
         TOUCHSTONE_INCLUDE: ${{ inputs.include }}
-        TOUCHSTONE_EXCLUDE: ${{ inputs.exclude }}
+        TOUCHSTONE_EXCLUDE_RULES: ${{ inputs.exclude_rules }}
         TOUCHSTONE_EXTRA_PROMPT: ${{ inputs.extra-prompt }}
         TOUCHSTONE_CLAUDE_MODEL: ${{ inputs.claude-model }}
         TOUCHSTONE_MAX_TURNS: ${{ inputs.max-turns }}

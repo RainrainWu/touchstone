@@ -37,22 +37,35 @@ def test_exports_the_baseline_when_nothing_is_chosen(capsys):
     assert exported(capsys) == list(load_bundles()["baseline"].rules)
 
 
-def test_excludes_rules_and_bundles_from_what_is_included(capsys):
+def test_exports_a_rule_that_two_bundles_share_once(capsys):
     bundles = load_bundles()
-    rules = exported(capsys, "--include", "baseline", "web-service", "--exclude", "RI-005", "web-service")
-    assert set(rules) == set(bundles["baseline"].rules) - {"RI-005"}
+    shared = {*bundles["web-service"].rules} & {*bundles["event-driven"].rules}
+    rules = exported(capsys, "--include", "web-service", "event-driven")
+    assert shared
+    assert sorted(rules) == sorted({*bundles["web-service"].rules, *bundles["event-driven"].rules})
+
+
+def test_excludes_rules_from_what_is_included(capsys):
+    rules = exported(capsys, "--include", "baseline", "--exclude-rules", "RI-005", "CO-001")
+    assert set(rules) == set(load_bundles()["baseline"].rules) - {"RI-005", "CO-001"}
+
+
+@pytest.mark.parametrize("name", load_bundles())
+def test_refuses_to_exclude_a_bundle(name, capsys):
+    assert main(["export", "--include", "SE-001", "UT-004", "--exclude-rules", name]) == 2
+    assert name in capsys.readouterr().err
 
 
 @pytest.mark.parametrize(
     "arguments",
-    [["--include", "baselines"], ["--exclude", "RI-099"], ["--include", "SE-001", "--exclude", "SE-001"]],
+    [["--include", "baselines"], ["--exclude-rules", "RI-099"], ["--include", "SE-001", "--exclude-rules", "SE-001"]],
 )
 def test_refuses_an_unknown_name_and_an_empty_choice(arguments, capsys):
     assert main(["export", *arguments]) == 2
     assert capsys.readouterr().out == ""
 
 
-@pytest.mark.parametrize("field", ["--include", "--exclude"])
+@pytest.mark.parametrize("field", ["--include", "--exclude-rules"])
 @pytest.mark.parametrize("category", CATEGORIES)
 def test_refuses_a_whole_category(field, category):
     assert main(["export", field, category]) == 2
