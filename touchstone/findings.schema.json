@@ -1,0 +1,270 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "touchstone findings",
+  "description": "What one review of one change found.",
+  "type": "object",
+  "required": [
+    "commit",
+    "findings",
+    "exceptions"
+  ],
+  "properties": {
+    "commit": {
+      "type": "string",
+      "description": "The full ID of the commit reviewed. Every line number is a line of its files."
+    },
+    "findings": {
+      "type": "array",
+      "description": "Each rule met, once for each place, and each problem no rule covers. Empty when there is none.",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/check"
+          },
+          {
+            "$ref": "#/definitions/raise"
+          },
+          {
+            "$ref": "#/definitions/fix"
+          },
+          {
+            "$ref": "#/definitions/clarify"
+          }
+        ]
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "description": "Each place that meets a rule's elements, but where one of its exceptions applies.",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule",
+          "location",
+          "reason"
+        ],
+        "properties": {
+          "rule": {
+            "type": "string",
+            "description": "The rule's ID, such as FU-004."
+          },
+          "location": {
+            "$ref": "#/definitions/location"
+          },
+          "reason": {
+            "type": "string",
+            "description": "The exception, and the fact that shows it applies."
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "rule": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The rule's ID, such as FU-004; null when no rule covers the problem."
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "path",
+        "start_line",
+        "end_line"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "The file, from the root of the repository."
+        },
+        "start_line": {
+          "type": "integer",
+          "description": "The first line at fault, counted from 1."
+        },
+        "end_line": {
+          "type": "integer",
+          "description": "The last line at fault; the first again when there is only one."
+        }
+      }
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Each element of the rule, in its order, with what meets it; to clarify, those known so far. With no rule, the facts that show the problem.",
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "fact",
+          "reference"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer",
+            "description": "The element's number in the rule; with no rule, count from 1."
+          },
+          "fact": {
+            "type": "string",
+            "description": "What meets it."
+          },
+          "reference": {
+            "type": "string",
+            "description": "Where to see it: path:line in the repository, or the address of a document."
+          }
+        }
+      }
+    },
+    "check": {
+      "title": "Check",
+      "description": "Only a fact outside the change can settle it. Not a defect.",
+      "type": "object",
+      "required": [
+        "rule",
+        "handling",
+        "location",
+        "elements",
+        "confirm"
+      ],
+      "properties": {
+        "rule": {
+          "$ref": "#/definitions/rule"
+        },
+        "handling": {
+          "const": "check"
+        },
+        "location": {
+          "$ref": "#/definitions/location"
+        },
+        "elements": {
+          "$ref": "#/definitions/elements"
+        },
+        "confirm": {
+          "type": "string",
+          "description": "What the author confirms before merging."
+        }
+      }
+    },
+    "raise": {
+      "title": "Raise",
+      "description": "The author decides.",
+      "type": "object",
+      "required": [
+        "rule",
+        "handling",
+        "location",
+        "elements",
+        "problem",
+        "consequence",
+        "gain",
+        "alternative"
+      ],
+      "properties": {
+        "rule": {
+          "$ref": "#/definitions/rule"
+        },
+        "handling": {
+          "const": "raise"
+        },
+        "location": {
+          "$ref": "#/definitions/location"
+        },
+        "elements": {
+          "$ref": "#/definitions/elements"
+        },
+        "problem": {
+          "type": "string",
+          "description": "What goes wrong, or what it costs, and when."
+        },
+        "consequence": {
+          "type": "string",
+          "description": "What it leads to in this project."
+        },
+        "gain": {
+          "type": "string",
+          "description": "What leaving it as it is gains."
+        },
+        "alternative": {
+          "type": "string",
+          "description": "The other way, and what it gains."
+        }
+      }
+    },
+    "fix": {
+      "title": "Fix",
+      "description": "To change before merging.",
+      "type": "object",
+      "required": [
+        "rule",
+        "handling",
+        "location",
+        "elements",
+        "problem",
+        "consequence",
+        "fix"
+      ],
+      "properties": {
+        "rule": {
+          "$ref": "#/definitions/rule"
+        },
+        "handling": {
+          "const": "fix"
+        },
+        "location": {
+          "$ref": "#/definitions/location"
+        },
+        "elements": {
+          "$ref": "#/definitions/elements"
+        },
+        "problem": {
+          "type": "string",
+          "description": "What goes wrong, and when."
+        },
+        "consequence": {
+          "type": "string",
+          "description": "What it leads to in this project."
+        },
+        "fix": {
+          "type": "string",
+          "description": "The smallest change that settles it."
+        }
+      }
+    },
+    "clarify": {
+      "title": "Clarify",
+      "description": "An element depends on an intent written nowhere, so there may be no finding.",
+      "type": "object",
+      "required": [
+        "rule",
+        "handling",
+        "location",
+        "elements",
+        "question",
+        "answer_changes"
+      ],
+      "properties": {
+        "rule": {
+          "$ref": "#/definitions/rule"
+        },
+        "handling": {
+          "const": "clarify"
+        },
+        "location": {
+          "$ref": "#/definitions/location"
+        },
+        "elements": {
+          "$ref": "#/definitions/elements"
+        },
+        "question": {
+          "type": "string",
+          "description": "What only the author can answer."
+        },
+        "answer_changes": {
+          "type": "string",
+          "description": "What each answer leads to."
+        }
+      }
+    }
+  }
+}
