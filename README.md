@@ -9,7 +9,7 @@ the same for a change.
 
 | ID | Description | Elements | Where to look | Consequence | Handling | Exceptions |
 |---|---|---|---|---|---|---|
-| FU-005 | The change's own errors are not raised correctly, or carry no information | 1. The changed code raises or receives an error<br>2. The error is swallowed, misclassified, or lacks its cause or context | Raise sites and error paths: failures classified (transient or permanent, the caller's or ours) and handled where someone can act on them; the original cause kept; no catch so broad that it hides real errors | Nobody notices the failure, or nobody can find its cause | Fix when a failure is swallowed or misreported; raise when only the message lacks context | Errors the repository deliberately converts at one boundary |
+| FU-005 | The change's own errors are not raised correctly, or carry no information | 1. The changed code raises or receives an error<br>2. The error is swallowed, misclassified, or lacks its cause or context | Raise sites and error paths: failures classified (transient or permanent, the caller's or ours) and handled where someone can act on them; the original cause kept; no catch so broad that it hides real errors | Nobody notices the failure, or nobody can find its cause | Fix, always | Errors the repository deliberately converts at one boundary |
 
 A change breaks a rule when it meets every element and no exception applies.
 
