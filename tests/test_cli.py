@@ -26,7 +26,7 @@ def test_exports_the_rules_of_several_bundles_and_single_ones_once_each(capsys):
 def test_exports_a_table_per_category_in_order(capsys):
     main(["export", "--include", "baseline", "web-service"])
     headings = re.findall(r"^## (.+)$", capsys.readouterr().out, re.MULTILINE)
-    assert headings == ["Occurrence", *(category.capitalize() for category in CATEGORIES)]
+    assert headings == ["How to judge", "Occurrence", *(category.capitalize() for category in CATEGORIES)]
 
 
 def test_exports_single_rules_without_a_bundle(capsys):

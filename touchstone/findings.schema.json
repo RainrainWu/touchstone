@@ -6,7 +6,7 @@
   "required": [
     "commit",
     "findings",
-    "exceptions"
+    "dismissed"
   ],
   "properties": {
     "commit": {
@@ -33,27 +33,37 @@
         ]
       }
     },
-    "exceptions": {
+    "dismissed": {
       "type": "array",
-      "description": "Each place that meets a rule's elements, but where one of its exceptions applies.",
+      "description": "Each candidate that did not become a finding. Empty when there is none.",
       "items": {
         "type": "object",
         "required": [
           "rule",
           "location",
+          "ground",
           "reason"
         ],
         "properties": {
           "rule": {
-            "type": "string",
-            "description": "The rule's ID, such as FU-004."
+            "$ref": "#/definitions/rule"
           },
           "location": {
             "$ref": "#/definitions/location"
           },
+          "ground": {
+            "type": "string",
+            "enum": [
+              "element not met",
+              "exception",
+              "no cause",
+              "turned off"
+            ],
+            "description": "What dismissed it, as the criteria's second pass names it."
+          },
           "reason": {
             "type": "string",
-            "description": "The exception, and the fact that shows it applies."
+            "description": "The fact that shows it, and where to see it."
           }
         }
       }

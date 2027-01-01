@@ -27,4 +27,4 @@ jobs:
           FINDINGS: ${{ steps.review.outputs.findings }}
         run: |
           test "$CONCLUSION" = success
-          jq -e 'has("commit") and has("findings") and has("exceptions")' <<< "$FINDINGS"
+          jq -e 'has("commit") and has("findings") and has("dismissed")' <<< "$FINDINGS"

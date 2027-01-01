@@ -11,23 +11,14 @@ the same for a change.
 |---|---|---|---|---|---|---|
 | FU-005 | The change's own errors are not raised correctly, or carry no information | 1. The changed code raises or receives an error<br>2. The error is swallowed, misclassified, or lacks its cause or context | Raise sites and error paths: failures classified (transient or permanent, the caller's or ours) and handled where someone can act on them; the original cause kept; no catch so broad that it hides real errors | Nobody notices the failure, or nobody can find its cause | Fix, always | Errors the repository deliberately converts at one boundary |
 
-A change breaks a rule when it meets every element and no exception applies.
+A change breaks a rule when it meets every element and no exception applies. Every export says how
+to use the rules:
 
-| Handling | Meaning |
-|---|---|
-| Check | Only a fact outside the change can settle it: the author confirms it before merging. Not a defect |
-| Raise | Leaving it has a gain as well as a cost, or another way is worth considering: say both sides, and the author decides |
-| Fix | It does harm, is hard to undo later, or gains nothing, however small it is: change it before merging |
-
-They run from the lowest priority to the highest. A rule that lists several does too: take the last
-one whose condition holds.
-
-Each violation to raise or fix also gets a grade for when it does its harm. Every export holds
-[`touchstone/criteria__occurrence.md`](touchstone/criteria__occurrence.md), which defines the grades. A
-grade never decides whether to report.
-
-A reviewer who cannot tell whether an element is met, because it depends on an intent written
-nowhere, asks the author to **clarify** it first, and says what the answer would change.
+- [**How to judge**](touchstone/method__judging.md): first find every candidate, then make each a
+  finding or dismiss it with a reason. A finding is one to **fix**, to **raise** with the author, for
+  the author to **check**, or a question to **clarify**.
+- [**Occurrence**](touchstone/criteria__occurrence.md): a grade for when a violation to raise or fix
+  does its harm. It never decides whether to report.
 
 How much a violation matters in your project, how far it reaches and when to send a change back are
 yours to decide. An AI model applies the rules by judgment: they are not a linter, and two runs can
@@ -119,8 +110,7 @@ touchstone export --include baseline UT-004 --exclude-rules RI-005 --output docs
 Keep the copy as it is. In CI, run the same command with `--check` at a pinned release (`@v1.0.0`):
 it fails when someone edits the copy, or raises the release without exporting again.
 
-An export holds only the violations and the grades of occurrence, so say how to judge with them in
-your reviewer's own instructions, and point it at the file:
+Point your reviewer at the file:
 
 - **A Claude Code skill or agent:** link it as a reference to read when reviewing.
 - **Claude Code Review:** export it to the repository root, and include it in `REVIEW.md` with a
@@ -131,7 +121,8 @@ your reviewer's own instructions, and point it at the file:
   ([documentation](https://docs.github.com/en/copilot/how-tos/custom-instructions/adding-repository-custom-instructions-for-github-copilot)).
   `--check` cannot compare that file, because of the frontmatter.
 
-Write exceptions in your own instructions, by ID: `Ignore RI-005 in scripts/.`
+Write exceptions in your own instructions, by ID: `Ignore RI-005 in scripts/.` Your reviewer can
+also weigh the findings and the dismissed candidates by what it knows of your project.
 
 ## Read the findings
 
@@ -173,7 +164,14 @@ touchstone schema --output docs/findings.schema.json
       "fix": "Skip a message whose ID is already stored"
     }
   ],
-  "exceptions": []
+  "dismissed": [
+    {
+      "rule": "RI-007",
+      "location": { "path": "src/consumer.py", "start_line": 12, "end_line": 12 },
+      "ground": "exception",
+      "reason": "The next pull request in the stack uses the parameter, as the description says"
+    }
+  ]
 }
 ```
 
@@ -182,7 +180,7 @@ touchstone schema --output docs/findings.schema.json
 | `rule` | The ID, or `null` for a problem no rule covers. `touchstone list` gives its description |
 | `elements` | What meets each element, and where to see it: `path:line`, or the address of a document |
 | `handling` | `check`, `raise`, `fix` or `clarify`, which decides the fields below |
-| `exceptions` | Places that meet a rule's elements, but where one of its exceptions applies |
+| `dismissed` | Each candidate that is no finding: its `rule` and `location`, the `ground` (`element not met`, `exception`, `no cause` or `turned off`) and the `reason` |
 
 | Handling | Also holds |
 |---|---|

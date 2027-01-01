@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft7Validator
 
-from touchstone.catalog import FINDINGS_SCHEMA, OCCURRENCE, load_rules
+from touchstone.catalog import FINDINGS_SCHEMA, JUDGING, OCCURRENCE, load_rules
 
 SCHEMA = json.loads(FINDINGS_SCHEMA.read_text(encoding="utf-8"))
 VALIDATOR = Draft7Validator(SCHEMA)
@@ -89,6 +89,21 @@ def test_takes_the_grades_of_occurrence_the_criteria_define_and_no_other():
     example = review("fix")
     example["findings"][0]["occurrence"] = "unlikely"
     assert not VALIDATOR.is_valid(example)
+
+
+def test_dismisses_a_candidate_only_on_a_ground_the_method_names():
+    settle = JUDGING.read_text(encoding="utf-8").partition("## Settle")[2].partition("## Handling")[0]
+    grounds = {ground.lower() for ground in re.findall(r"^\d\. \*\*(.+?):\*\*", settle, re.MULTILINE)}
+    assert set(SCHEMA["properties"]["dismissed"]["items"]["properties"]["ground"]["enum"]) == grounds
+    example = deepcopy(EXAMPLE)
+    example["dismissed"][0]["ground"] = "too small"
+    assert not VALIDATOR.is_valid(example)
+
+
+def test_takes_the_handlings_the_method_defines_and_no_other():
+    table = JUDGING.read_text(encoding="utf-8").partition("## Handling")[2]
+    handlings = [name.lower() for name in re.findall(r"^\| (\w+) \|", table, re.MULTILINE) if name != "Handling"]
+    assert sorted(handlings) == sorted(FIELDS)
 
 
 def test_uses_only_the_keywords_claude_can_be_held_to():
