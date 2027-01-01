@@ -14,7 +14,7 @@ DEFAULT_BUNDLE = "baseline"
 FINDINGS_SCHEMA = ROOT / "findings.schema.json"
 JUDGING = ROOT / "method__judging.md"
 OCCURRENCE = ROOT / "criteria__occurrence.md"
-COLUMNS = ("ID", "Description", "Elements", "Where to look", "Consequence", "Handling", "Exceptions")
+COLUMNS = ("ID", "Description", "Elements", "Signals", "Consequence", "Handling", "Exceptions")
 HEADER = f"| {' | '.join(COLUMNS)} |\n|{'---|' * len(COLUMNS)}"
 
 

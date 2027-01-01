@@ -75,6 +75,12 @@ def test_elements_are_a_numbered_list(rule):
 
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
+def test_signals_are_a_bulleted_list(rule):
+    signals = rule.row.split(" | ")[3].split("<br>")
+    assert all(re.fullmatch(r"• [A-Z].*[^.;]", signal) for signal in signals)
+
+
+@pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
 def test_a_rule_never_refers_to_another(rule):
     assert re.findall(r"\b[A-Z]{2}-\d{3}\b", rule.row) == [rule.id]
 

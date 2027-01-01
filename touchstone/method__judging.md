@@ -8,9 +8,11 @@ reason anyone can read.
 1. **Follow the main path** as the change would run: every name is defined or imported, and every
    call matches its callee. Then see whether it does what its ticket or description asks for every
    input it gets, and whether an operator could tell that it works or why it failed.
-2. **Go through every rule.** Write down each place in the code that may break it, with the fact
-   that meets each element, or "unknown". Write down each concrete problem that no rule covers too.
-3. **Leave none out** for being small, unsure or excused: that is for the second pass. Only a worry
+2. **Match the signals:** read the change piece by piece, and write down a candidate for each rule
+   whose signal it shows, with the fact that meets each element, or "unknown".
+3. **Then go rule by rule** for what shows no signal: a signal only helps to find a violation, and
+   the elements alone decide. Write down each concrete problem that no rule covers too.
+4. **Leave none out** for being small, unsure or excused: that is for the second pass. Only a worry
    that points at no line, or would fit any other change just as well, is not a candidate.
 
 ## Settle

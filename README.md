@@ -1,15 +1,15 @@
 # touchstone
 
-Review criteria for AI and human code reviewers: what makes a violation, where to look, what it
+Review criteria for AI and human code reviewers: what makes a violation, what gives it away, what it
 leads to, how to handle it, and when it is fine. Import the rules you need, or let the built-in
 GitHub Action review with them.
 
 A touchstone is the dark stone that shows how pure gold is by the streak it leaves. These rules do
 the same for a change.
 
-| ID | Description | Elements | Where to look | Consequence | Handling | Exceptions |
+| ID | Description | Elements | Signals | Consequence | Handling | Exceptions |
 |---|---|---|---|---|---|---|
-| FU-005 | The change's own errors are not raised correctly, or carry no information | 1. The changed code raises or receives an error<br>2. The error is swallowed, misclassified, or lacks its cause or context | Raise sites and error paths: failures classified (transient or permanent, the caller's or ours) and handled where someone can act on them; the original cause kept; no catch so broad that it hides real errors | Nobody notices the failure, or nobody can find its cause | Fix, always | Errors the repository deliberately converts at one boundary |
+| FU-005 | The change's own errors are not raised correctly, or carry no information | 1. The changed code raises or receives an error<br>2. The error is swallowed, misclassified, or lacks its cause or context | • A catch so broad that it hides real errors<br>• A new error raised without the original cause<br>• A failure that does not tell transient from permanent, or the caller's fault from ours<br>• An error handled where nobody can act on it | Nobody notices the failure, or nobody can find its cause | Fix, always | Errors the repository deliberately converts at one boundary |
 
 A change breaks a rule when it meets every element and no exception applies. Every export says how
 to use the rules:
