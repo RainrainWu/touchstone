@@ -12,7 +12,7 @@ SOURCE = "https://github.com/RainrainWu/touchstone"
 CATEGORIES = ("consistency", "security", "function", "rigor", "verification", "interface", "utility")
 DEFAULT_BUNDLE = "baseline"
 FINDINGS_SCHEMA = ROOT / "findings.schema.json"
-OCCURRENCE = ROOT / "occurrence.md"
+OCCURRENCE = ROOT / "criteria__occurrence.md"
 COLUMNS = ("ID", "Description", "Elements", "Where to look", "Consequence", "Handling", "Exceptions")
 HEADER = f"| {' | '.join(COLUMNS)} |\n|{'---|' * len(COLUMNS)}"
 

@@ -23,8 +23,8 @@ They run from the lowest priority to the highest. A rule that lists several does
 one whose condition holds.
 
 Each violation to raise or fix also gets a grade for when it does its harm. Every export holds
-[`touchstone/occurrence.md`](touchstone/occurrence.md), which defines the grades. A grade never
-decides whether to report.
+[`touchstone/criteria__occurrence.md`](touchstone/criteria__occurrence.md), which defines the grades. A
+grade never decides whether to report.
 
 A reviewer who cannot tell whether an element is met, because it depends on an intent written
 nowhere, asks the author to **clarify** it first, and says what the answer would change.

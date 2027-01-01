@@ -6,7 +6,7 @@ them. It is public: never write a company's code, names or systems here.
 | Part | Where |
 |---|---|
 | Rules, one file per category | `touchstone/rules/` |
-| When a violation does its harm, graded; part of every export | `touchstone/occurrence.md` |
+| When a violation does its harm, graded; part of every export | `touchstone/criteria__occurrence.md` |
 | Which rules each bundle picks | `touchstone/bundles.json` |
 | The action's own instructions to Claude, how to judge included | `touchstone/review.md` |
 | The form of a review's findings | `touchstone/findings.schema.json` |
