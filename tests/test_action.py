@@ -8,9 +8,10 @@ from pathlib import Path
 import pytest
 import yaml
 
-from touchstone.catalog import FINDINGS_SCHEMA
+from touchstone.catalog import FINDINGS_SCHEMA, ROOT
 from touchstone.cli import main
 
+REVIEW = ROOT / "review.md"
 ACTION = yaml.safe_load((Path(__file__).parent.parent / "action.yml").read_text(encoding="utf-8"))
 INPUTS = {
     "TOUCHSTONE_INCLUDE": "baseline\nweb-service UT-004",
@@ -44,6 +45,19 @@ def test_prompt_holds_the_instructions_the_chosen_rules_and_the_extra_ones(run_a
     assert "| UT-001 |" not in outputs["prompt"]
     assert outputs["prompt"].rstrip().endswith(EXTRA)
     assert "{number}" not in outputs["prompt"]
+
+
+def test_the_review_task_keeps_its_sections_in_order():
+    headings = re.findall(r"^## (.+)$", REVIEW.read_text(encoding="utf-8"), re.MULTILINE)
+    assert headings == ["Goal", "Invariants", "Contract", "Process", "Heuristics", "References"]
+
+
+def test_every_section_the_review_task_refers_to_is_in_the_prompt(run_action):
+    _, outputs = run_action(TOUCHSTONE_EXTRA_PROMPT=EXTRA)
+    references = REVIEW.read_text(encoding="utf-8").split("## References\n")[1]
+    named = set(re.findall(r'^- "(.+?)"', references, re.MULTILINE))
+    assert named
+    assert named <= set(re.findall(r"^#+ (.+)$", outputs["prompt"], re.MULTILINE))
 
 
 def test_arguments_allow_only_reading_and_commenting_on_this_pull_request(run_action):

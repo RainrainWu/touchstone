@@ -34,6 +34,8 @@ A category is a table, and a rule is a row, with no examples:
   documentation. Never write a rule for a what-if that fits any code, such as a process killed
   midway.
 - An element repeats no exception, and each case that handling tells apart meets every element.
+- A rule holds no instruction on how to review: how to judge goes in `method__judging.md`, and what
+  the action's reviewer must never do in the invariants of `review.md`.
 - A rule stands alone, because a selection can take it without the others: it never refers to
   another rule or relies on what its category shares. A change can break several rules at once.
 - An ID stays, because other repositories refer to it: never renumber or reuse one, such as `CO-004`
@@ -53,6 +55,19 @@ A category is a table, and a rule is a row, with no examples:
 - **Selection:** `include` takes bundles and IDs, and `exclude_rules` only IDs, because bundles
   share rules. Both are the same in the action, on the command line and in `catalog.Selection`.
   Neither takes a category, so no bundle takes a category's name.
+
+## The action's instructions
+
+`review.md` has these sections, in order:
+
+| Section | Holds |
+|---|---|
+| Goal | The outcome, for whom, and which error is worse |
+| Invariants | "Never …, because …": a rule whose breach harms someone |
+| Contract | Inputs, output and when to stop for a person |
+| Process | Only steps whose order matters |
+| Heuristics | "Prefer …, unless …"; what would hold for any reviewer goes in `method__judging.md` |
+| References | What else to read, and when |
 
 ## Code
 

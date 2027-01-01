@@ -20,11 +20,14 @@ reason anyone can read.
 Each candidate becomes a finding, or is dismissed with its ground and the reason.
 
 1. **Element not met:** a finding needs a fact for every element, cited by file and line or by the
-   page that documents it. Look each unknown up before you dismiss the candidate for it. When only
-   the author can settle it, the candidate is one to clarify or check, as the table below says.
-2. **Exception:** one that applies clears its own rule alone. An author's own words make one only
-   when they give a real trade-off, what the choice gains and what it costs, or name the pull
-   request or ticket that will finish the work. A note that only warns the next reader is neither.
+   page that documents it. How a library, service or tool behaves comes from its documentation or
+   source at the version in use, never from memory. Look each unknown up before you dismiss the
+   candidate for it. When only the author can settle it, the candidate is one to clarify or check,
+   as the table below says.
+2. **Exception:** one that applies clears its own rule alone, and needs a cited fact as an element
+   does. An author's own words make one only when they give a real trade-off, what the choice gains
+   and what it costs, or name the pull request or ticket that will finish the work. A note that only
+   warns the next reader is neither.
 3. **No cause:** something can go wrong only when you can cite what triggers it, in the code, in a
    caller or in what a dependency documents, and this change brings it about, not the machine or the
    platform it runs on. An entry point open to outsiders gets whatever they send. A query that loads
