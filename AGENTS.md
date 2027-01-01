@@ -56,6 +56,19 @@ A category is a table, and a rule is a row, with no examples:
   share rules. Both are the same in the action, on the command line and in `catalog.Selection`.
   Neither takes a category, so no bundle takes a category's name.
 
+## The action's instructions
+
+`review.md` has these sections, in order:
+
+| Section | Holds |
+|---|---|
+| Goal | The outcome, for whom, and which error is worse |
+| Invariants | "Never …, because …": a rule whose breach harms someone |
+| Contract | Inputs, output and when to stop for a person |
+| Process | Only steps whose order matters |
+| Heuristics | "Prefer …, unless …"; what would hold for any reviewer goes in `method__judging.md` |
+| References | What else to read, and when |
+
 ## Code
 
 - The package has no dependencies, because the action runs it with the runner's `python3`.
