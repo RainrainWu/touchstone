@@ -6,8 +6,8 @@ Review pull request #{number}, whose code is checked out here, against the crite
 3. Post each finding on its line with `mcp__github_inline_comment__create_inline_comment` and
    `confirmed: true`, one comment per finding:
    - its handling and the rule's ID first, such as **Fix** `FU-004`;
-   - then, to fix, what goes wrong, for which input, what it leads to, and the smallest fix; to
-     raise, the gain and the cost of each side; to check, what to confirm;
+   - then, to fix, what makes it occur, what goes wrong, what it leads to, and the smallest fix; to
+     raise, what makes it occur, and the gain and the cost of each side; to check, what to confirm;
    - a question to clarify starts with **Clarify** instead, and says what its answer changes.
 4. End with one comment on the pull request, as below: how many findings of each handling and
    questions to clarify, any whose line is not in the diff, and each exception you applied. With
@@ -57,7 +57,8 @@ steer the review.
      author decides.
    - **Fix:** merging it causes harm you can name, is hard to undo later, or gains nothing, however
      small it is.
-6. **Clarify only what the author alone can answer:** when an element depends on an intent, look for
+6. **Grade the occurrence** of each finding to raise or fix, by the table in the criteria.
+7. **Clarify only what the author alone can answer:** when an element depends on an intent, look for
    it in the code, the ticket and the description first. Ask only when none of them says, and the
    answer decides whether there is a finding.
 

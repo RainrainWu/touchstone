@@ -116,6 +116,15 @@
         }
       }
     },
+    "occurrence": {
+      "type": "string",
+      "enum": [
+        "always",
+        "normal use",
+        "exceptional"
+      ],
+      "description": "When the harm occurs, as the criteria's table of occurrence grades it."
+    },
     "check": {
       "title": "Check",
       "description": "Only a fact outside the change can settle it. Not a defect.",
@@ -155,6 +164,7 @@
         "handling",
         "location",
         "elements",
+        "occurrence",
         "problem",
         "consequence",
         "gain",
@@ -173,9 +183,12 @@
         "elements": {
           "$ref": "#/definitions/elements"
         },
+        "occurrence": {
+          "$ref": "#/definitions/occurrence"
+        },
         "problem": {
           "type": "string",
-          "description": "What goes wrong, or what it costs, and when."
+          "description": "What makes it occur, then what goes wrong or what it costs."
         },
         "consequence": {
           "type": "string",
@@ -200,6 +213,7 @@
         "handling",
         "location",
         "elements",
+        "occurrence",
         "problem",
         "consequence",
         "fix"
@@ -217,9 +231,12 @@
         "elements": {
           "$ref": "#/definitions/elements"
         },
+        "occurrence": {
+          "$ref": "#/definitions/occurrence"
+        },
         "problem": {
           "type": "string",
-          "description": "What goes wrong, and when."
+          "description": "What makes it occur, then what goes wrong."
         },
         "consequence": {
           "type": "string",

@@ -4,7 +4,16 @@ import re
 
 import pytest
 
-from touchstone.catalog import CATEGORIES, DEFAULT_BUNDLE, HEADER, ROOT, load_bundles, load_rules, parse_rules
+from touchstone.catalog import (
+    CATEGORIES,
+    DEFAULT_BUNDLE,
+    HEADER,
+    OCCURRENCE,
+    ROOT,
+    load_bundles,
+    load_rules,
+    parse_rules,
+)
 
 RULES = list(load_rules().values())
 
@@ -49,6 +58,13 @@ def test_handling_is_one_of_three_or_a_numbered_list_from_the_lowest_priority(ru
     names = [re.split(r"\W", item.partition(". ")[2] if len(items) > 1 else item)[0] for item in items]
     assert names == [name for name in ("Check", "Raise", "Fix") if name in names]
     assert not re.search(r"; (raise|fix)\b", handling)
+
+
+@pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
+def test_handling_names_only_a_grade_of_occurrence_that_exists(rule):
+    grades = set(re.findall(r"occurrence is ([A-Z][a-z ]+?)(?:<br>| \|)", rule.row))
+    assert all(f"| {grade} |" in OCCURRENCE.read_text(encoding="utf-8") for grade in grades)
+    assert len(grades) == rule.row.count("occurrence is")
 
 
 @pytest.mark.parametrize("rule", RULES, ids=lambda rule: rule.id)
