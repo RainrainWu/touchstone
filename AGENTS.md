@@ -25,7 +25,7 @@ A category is a table, and a rule is a row, with no examples:
 | ID | The category's first two letters and the number after its highest, as in `FU-004` |
 | Description | The violation, named |
 | Elements | A numbered list of what makes it one, all of which a change must meet. A reviewer can check each against the code; none is a feeling, such as useful or easy to get wrong |
-| Where to look | Places that help to find it, never when to report it |
+| Signals | A bulleted list of what a reader sees in the change that makes it suspicious: concrete enough to recognize, such as a branch no test reaches, never only a place to look, a feeling or a comparison, which is for the elements. Add one only for a real miss. A signal starts a candidate and proves nothing |
 | Consequence | What happens in any project when it stays, never how bad that is |
 | Handling | Check, Raise or Fix, as `method__judging.md` defines them; several are a numbered list, the lowest priority first, and the last whose condition holds counts. Conditions are facts in the code, or the occurrence, named by its grade. Raise only where leaving it has a gain to weigh against its cost: a small reach alone never lowers a Fix. Clarify is the reviewer's, never a rule's |
 | Exceptions | When it is fine; empty when there are none |
