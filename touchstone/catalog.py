@@ -12,6 +12,7 @@ SOURCE = "https://github.com/RainrainWu/touchstone"
 CATEGORIES = ("consistency", "security", "function", "rigor", "verification", "interface", "utility")
 DEFAULT_BUNDLE = "baseline"
 FINDINGS_SCHEMA = ROOT / "findings.schema.json"
+OCCURRENCE = ROOT / "criteria__occurrence.md"
 COLUMNS = ("ID", "Description", "Elements", "Where to look", "Consequence", "Handling", "Exceptions")
 HEADER = f"| {' | '.join(COLUMNS)} |\n|{'---|' * len(COLUMNS)}"
 
@@ -84,8 +85,9 @@ def select(selection: Selection) -> tuple[Rule, ...]:
 
 
 def render(rules: Iterable[Rule]) -> str:
-    """Write a table of rules per category."""
+    """Write the grades of occurrence, then a table of rules per category."""
     sections = [f"<!-- Exported from {SOURCE}; change the rules there. -->", "# Review criteria"]
+    sections.append(f"#{OCCURRENCE.read_text(encoding='utf-8').strip()}")
     for category, members in groupby(rules, key=lambda rule: rule.category):
         sections += [f"## {category}", "\n".join([HEADER, *(rule.row for rule in members)])]
     return "\n\n".join(sections) + "\n"

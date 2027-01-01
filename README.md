@@ -22,6 +22,10 @@ A change breaks a rule when it meets every element and no exception applies.
 They run from the lowest priority to the highest. A rule that lists several does too: take the last
 one whose condition holds.
 
+Each violation to raise or fix also gets a grade for when it does its harm. Every export holds
+[`touchstone/criteria__occurrence.md`](touchstone/criteria__occurrence.md), which defines the grades. A
+grade never decides whether to report.
+
 A reviewer who cannot tell whether an element is met, because it depends on an intent written
 nowhere, asks the author to **clarify** it first, and says what the answer would change.
 
@@ -115,8 +119,8 @@ touchstone export --include baseline UT-004 --exclude-rules RI-005 --output docs
 Keep the copy as it is. In CI, run the same command with `--check` at a pinned release (`@v1.0.0`):
 it fails when someone edits the copy, or raises the release without exporting again.
 
-An export holds the violations only, so say how to judge with them in your reviewer's own
-instructions, and point it at the file:
+An export holds only the violations and the grades of occurrence, so say how to judge with them in
+your reviewer's own instructions, and point it at the file:
 
 - **A Claude Code skill or agent:** link it as a reference to read when reviewing.
 - **Claude Code Review:** export it to the repository root, and include it in `REVIEW.md` with a
@@ -163,6 +167,7 @@ touchstone schema --output docs/findings.schema.json
         { "number": 1, "fact": "The queue can deliver a message twice", "reference": "infra/queue.tf:12" },
         { "number": 2, "fact": "Each run inserts a new row", "reference": "src/consumer.py:44" }
       ],
+      "occurrence": "normal use",
       "problem": "A message delivered twice is stored twice",
       "consequence": "The daily total is too high, and no error shows it",
       "fix": "Skip a message whose ID is already stored"
@@ -182,8 +187,8 @@ touchstone schema --output docs/findings.schema.json
 | Handling | Also holds |
 |---|---|
 | `check` | `confirm` |
-| `raise` | `problem`, `consequence`, `gain`, `alternative` |
-| `fix` | `problem`, `consequence`, `fix` |
+| `raise` | `occurrence`, `problem`, `consequence`, `gain`, `alternative` |
+| `fix` | `occurrence`, `problem`, `consequence`, `fix` |
 | `clarify` | `question`, `answer_changes` |
 
 Every field is required. You can add your own, such as how far a finding reaches; ignore any you do

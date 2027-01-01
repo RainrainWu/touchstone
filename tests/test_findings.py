@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft7Validator
 
-from touchstone.catalog import FINDINGS_SCHEMA, load_rules
+from touchstone.catalog import FINDINGS_SCHEMA, OCCURRENCE, load_rules
 
 SCHEMA = json.loads(FINDINGS_SCHEMA.read_text(encoding="utf-8"))
 VALIDATOR = Draft7Validator(SCHEMA)
@@ -16,18 +16,35 @@ README = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8"
 EXAMPLE = json.loads(re.findall(r"```json\n(.*?)```", README, re.DOTALL)[0])
 FIELDS = {
     "check": ["confirm"],
-    "raise": ["problem", "consequence", "gain", "alternative"],
-    "fix": ["problem", "consequence", "fix"],
+    "raise": ["occurrence", "problem", "consequence", "gain", "alternative"],
+    "fix": ["occurrence", "problem", "consequence", "fix"],
     "clarify": ["question", "answer_changes"],
 }
-KEYWORDS = {"$schema", "$ref", "title", "description", "type", "const", "required", "items", "minItems", "anyOf"}
+KEYWORDS = {
+    "$schema",
+    "$ref",
+    "title",
+    "description",
+    "type",
+    "const",
+    "enum",
+    "required",
+    "items",
+    "minItems",
+    "anyOf",
+}
+
+
+VALUES = {"occurrence": "always"}
 
 
 def review(handling):
     """Turn the README's finding into one with another handling."""
     example = deepcopy(EXAMPLE)
     common = {name: example["findings"][0][name] for name in ("rule", "location", "elements")}
-    example["findings"] = [common | {"handling": handling} | dict.fromkeys(FIELDS[handling], "text")]
+    example["findings"] = [
+        common | {"handling": handling} | {field: VALUES.get(field, "text") for field in FIELDS[handling]}
+    ]
     return example
 
 
@@ -63,6 +80,14 @@ def test_accepts_each_handling_a_problem_without_a_rule_and_fields_of_ones_own(h
 def test_refuses_a_finding_without_one_of_its_fields(handling, field):
     example = review(handling)
     del example["findings"][0][field]
+    assert not VALIDATOR.is_valid(example)
+
+
+def test_takes_the_grades_of_occurrence_the_criteria_define_and_no_other():
+    grades = re.findall(r"^\| ([A-Z][a-z ]+) \|", OCCURRENCE.read_text(encoding="utf-8"), re.MULTILINE)
+    assert SCHEMA["definitions"]["occurrence"]["enum"] == [grade.lower() for grade in grades if grade != "Grade"]
+    example = review("fix")
+    example["findings"][0]["occurrence"] = "unlikely"
     assert not VALIDATOR.is_valid(example)
 
 

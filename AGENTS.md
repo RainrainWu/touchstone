@@ -6,6 +6,7 @@ them. It is public: never write a company's code, names or systems here.
 | Part | Where |
 |---|---|
 | Rules, one file per category | `touchstone/rules/` |
+| When a violation does its harm, graded; part of every export | `touchstone/criteria__occurrence.md` |
 | Which rules each bundle picks | `touchstone/bundles.json` |
 | The action's own instructions to Claude, how to judge included | `touchstone/review.md` |
 | The form of a review's findings | `touchstone/findings.schema.json` |
@@ -25,7 +26,7 @@ A category is a table, and a rule is a row, with no examples:
 | Elements | A numbered list of what makes it one, all of which a change must meet. A reviewer can check each against the code; none is a feeling, such as useful or easy to get wrong |
 | Where to look | Places that help to find it, never when to report it |
 | Consequence | What happens in any project when it stays, never how bad that is |
-| Handling | Check, Raise or Fix, as the README defines them; several are a numbered list, the lowest priority first, and the last whose condition holds counts. Conditions are facts in the code. Raise only where leaving it has a gain to weigh against its cost: a small reach alone never lowers a Fix. Clarify is the reviewer's, never a rule's |
+| Handling | Check, Raise or Fix, as the README defines them; several are a numbered list, the lowest priority first, and the last whose condition holds counts. Conditions are facts in the code, or the occurrence, named by its grade. Raise only where leaving it has a gain to weigh against its cost: a small reach alone never lowers a Fix. Clarify is the reviewer's, never a rule's |
 | Exceptions | When it is fine; empty when there are none |
 
 - What can go wrong needs a cause a reviewer can name in the code, a caller or a dependency's
@@ -36,9 +37,9 @@ A category is a table, and a rule is a row, with no examples:
   another rule or relies on what its category shares. A change can break several rules at once.
 - An ID stays, because other repositories refer to it: never renumber or reuse one, such as `CO-004`
   and `FU-003`. Removing a rule is a major release.
-- An export holds violations only. How to judge, how much a violation matters in one project, how
-  far it reaches and how strict to be belong to whoever imports it; for the action, how to judge is
-  in `review.md`.
+- An export holds only the violations and the grades of occurrence. How to judge, how much a
+  violation matters in one project, how far it reaches and how strict to be belong to whoever
+  imports it; for the action, how to judge is in `review.md`.
 
 ## Grouping rules
 
