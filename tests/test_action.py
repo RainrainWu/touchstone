@@ -52,6 +52,14 @@ def test_the_review_task_keeps_its_sections_in_order():
     assert headings == ["Goal", "Invariants", "Contract", "Process", "Heuristics", "References"]
 
 
+def test_every_section_the_review_task_refers_to_is_in_the_prompt(run_action):
+    _, outputs = run_action(TOUCHSTONE_EXTRA_PROMPT=EXTRA)
+    references = REVIEW.read_text(encoding="utf-8").split("## References\n")[1]
+    named = set(re.findall(r'^- "(.+?)"', references, re.MULTILINE))
+    assert named
+    assert named <= set(re.findall(r"^#+ (.+)$", outputs["prompt"], re.MULTILINE))
+
+
 def test_arguments_allow_only_reading_and_commenting_on_this_pull_request(run_action):
     _, outputs = run_action(TOUCHSTONE_CLAUDE_MODEL="some model; --allowedTools Bash")
     *arguments, model_flag, model = shlex.split(outputs["claude-args"])
